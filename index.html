@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.json">
-<title>W&N 色卡查詢 v1.1</title>
+<title>W&N 色卡查詢 v1.2</title>
 <style>
 :root{--bg:#f4f3ef;--card:#fff;--tx:#1c1c1e;--sub:#6e6e73;--bd:#e0ded8}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--card:#1e1e20;--tx:#f2f2f2;--sub:#9a9aa0;--bd:#333}}
@@ -25,7 +25,7 @@ input{width:100%;font-size:28px;padding:12px 14px;border:1px solid var(--bd);bor
 .nm{font-size:17px;font-weight:600}.ln{font-size:12px;color:var(--sub);margin-top:3px}
 .empty{color:var(--sub);text-align:center;margin-top:30px}
 </style></head><body>
-<h1>W&amp;N 色卡查詢<small>v1.1</small></h1>
+<h1>W&amp;N 色卡查詢<small>v1.2</small></h1>
 <div class="row"><input id="q" type="search" placeholder="輸入色號或英文名稱" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button id="kb" type="button">123</button></div>
 <div class="hint">色號可輸入前幾碼；名稱可輸入部分英文字（如 sienna、blue）。右側按鈕可切換數字／文字鍵盤。色塊為近似色，僅供參考。</div>
 <div id="out"></div>
@@ -45,7 +45,7 @@ const D={
 };
 const ALL=[];for(const k in D)for(const [n,name,hex] of D[k])ALL.push({n:String(n),name,hex,line:k});
 const norm=t=>t.toLowerCase().replace(/[^a-z0-9]/g,'');
-const q=document.getElementById('q'),out=document.getElementById('out');
+let q=document.getElementById('q');const out=document.getElementById('out');
 const txt=h=>{const v=parseInt(h.slice(1),16),r=v>>16,g=v>>8&255,b=v&255;return (r*299+g*587+b*114)/1000>150?'#000':'#fff'};
 function render(){
  const s=q.value.trim().toLowerCase();
@@ -55,5 +55,11 @@ function render(){
  out.innerHTML=r.length?r.map(c=>`<div class="card"><div class="sw" style="background:${c.hex};color:${txt(c.hex)}">${c.n}</div><div><div class="nm">${c.name}</div><div class="ln">${c.line} · ${c.n}</div></div></div>`).join(''):'<div class="empty">找不到此色號</div>';
 }
 q.addEventListener('input',render);
-const kb=document.getElementById('kb');kb.onclick=()=>{const n=q.inputMode==='numeric';q.inputMode=n?'text':'numeric';kb.textContent=n?'123':'ABC';q.blur();q.focus()};render();
+const kb=document.getElementById('kb');let mode='text';
+kb.onclick=()=>{mode=mode==='text'?'numeric':'text';
+ const n=document.createElement('input');n.id='q';n.type='search';n.value=q.value;
+ n.setAttribute('inputmode',mode);n.placeholder=q.placeholder;n.autocomplete='off';
+ n.setAttribute('autocapitalize','off');n.setAttribute('autocorrect','off');n.spellcheck=false;
+ q.replaceWith(n);q=n;q.addEventListener('input',render);q.focus();
+ kb.textContent=mode==='text'?'123':'ABC';};render();
 </script></body></html>
