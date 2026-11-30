@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="W&N色卡">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<title>W&N 色卡查詢 v1.0</title>
+<style>
+:root{--bg:#f4f3ef;--card:#fff;--tx:#1c1c1e;--sub:#6e6e73;--bd:#e0ded8}
+@media (prefers-color-scheme:dark){:root{--bg:#111;--card:#1e1e20;--tx:#f2f2f2;--sub:#9a9aa0;--bd:#333}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"PingFang TC",sans-serif}
+body{padding:env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 16px)}
+h1{font-size:20px;margin:18px 0 12px}
+h1 small{font-size:13px;font-weight:500;color:var(--sub);margin-left:6px}
+input{width:100%;font-size:28px;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);outline:none}
+.hint{font-size:12px;color:var(--sub);margin:6px 2px 12px}
+.card{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px;margin-bottom:10px}
+.sw{width:76px;height:76px;border-radius:10px;border:1px solid rgba(128,128,128,.35);flex:none;display:flex;align-items:flex-end;justify-content:center;font-weight:700;font-size:20px;padding-bottom:4px}
+.nm{font-size:17px;font-weight:600}.ln{font-size:12px;color:var(--sub);margin-top:3px}
+.empty{color:var(--sub);text-align:center;margin-top:30px}
+</style></head><body>
+<h1>W&amp;N 色卡查詢<small>v1.0</small></h1>
+<input id="q" type="search" inputmode="numeric" placeholder="輸入色號，例如 074" autocomplete="off" autofocus>
+<div class="hint">支援前幾碼查詢；也可輸入英文名稱。色塊為近似色，僅供參考。</div>
+<div id="out"></div>
+<script>
+const D={
+"專家 S1":[[722,"Winsor Lemon","#FFF200"],[730,"Winsor Yellow","#FFE800"],[653,"Transparent Yellow","#FFF000"],[267,"New Gamboge","#FFC81A"],[731,"Winsor Yellow Deep","#FFA81A"],[319,"Indian Yellow","#F59A1E"],[724,"Winsor Orange","#F57A1A"],[723,"Winsor Orange (Red Shade)","#EE4E24"],[725,"Winsor Red Deep","#A8102E"],[726,"Winsor Red","#E02A2A"],["004","Alizarin Crimson","#B02040"],[733,"Winsor Violet (Dioxazine)","#4A2A80"],[538,"Prussian Blue","#153A80"],[707,"Winsor Blue (Green Shade)","#1A5FA8"],[709,"Winsor Blue (Red Shade)","#1A64B0"],["010","Antwerp Blue","#1A3E8A"],[719,"Winsor Green (Blue Shade)","#1C4A32"],[721,"Winsor Green (Yellow Shade)","#2AA050"],
+[637,"Terre Verte","#3A9A5A"],[311,"Hooker's Green","#1E9A4E"],[503,"Permanent Sap Green","#5AA02A"],[447,"Olive Green","#7A8A3A"],[638,"Terre Verte (Yellow Shade)","#7A6A48"],[744,"Yellow Ochre","#E0A030"],[552,"Raw Sienna","#D8902E"],[422,"Naples Yellow","#F8E0A0"],[425,"Naples Yellow Deep","#FAC040"],[745,"Yellow Ochre Light","#EDA83A"],["059","Brown Ochre","#C8683A"],[381,"Magnesium Brown","#B85A38"],["074","Burnt Sienna","#B83A28"],[362,"Light Red","#E05020"],[678,"Venetian Red","#C04A30"],[317,"Indian Red","#8A2A20"],["056","Brown Madder","#C0403A"],[554,"Raw Umber","#5A4A30"],
+["076","Burnt Umber","#6A3A28"],[676,"Vandyke Brown","#3A2A24"],[609,"Sepia","#6A5A44"],[322,"Indigo","#1E3A5A"],[465,"Payne's Gray","#3A5A70"],[430,"Neutral Tint","#3A3A3E"],[331,"Ivory Black","#3A3C30"],[337,"Lamp Black","#3A3A40"],[386,"Mars Black","#2A2624"],[217,"Davy's Gray","#B8C0A0"],[150,"Chinese White","#FFFFFF"],[644,"Titanium White (Opaque White)","#FFFFFF"]],
+"專家 S2":[[348,"Lemon Yellow Deep","#FFEE00"],[285,"Gold Ochre","#F5A020"],[603,"Scarlet Lake","#E83020"],[470,"Perylene Violet","#4A2030"],[125,"Caput Mortuum Violet","#8A4A40"],[537,"Potter's Pink","#B87088"],[448,"Opera Rose","#E83A98"],[672,"Ultramarine Violet","#6A50B0"],[263,"French Ultramarine","#2A52C0"],[667,"Ultramarine (Green Shade)","#1F5AB8"],[379,"Manganese Blue Hue","#20A8D8"],[526,"Phthalo Turquoise","#0E6A7A"],[294,"Green Gold","#C8B030"],[460,"Perylene Green","#1A2A24"]],
+"Cotman":[[346,"Lemon Yellow Hue","#F7E83A"],[119,"Cadmium Yellow Pale Hue","#F6D81C"],[266,"Gamboge Hue","#F3B71A"],[109,"Cadmium Yellow Hue","#F2B418"],["090","Cadmium Orange Hue","#EE7E1C"],[103,"Cadmium Red Pale Hue","#E8582A"],["095","Cadmium Red Hue","#DC3A33"],["098","Cadmium Red Deep Hue","#C42A3A"],["003","Alizarin Crimson Hue","#D0506A"],[502,"Permanent Rose","#E04A86"],
+[580,"Rose Madder Hue","#D04A6A"],[544,"Purple Lake","#B04C8E"],[398,"Mauve","#A55CB0"],[231,"Dioxazine Violet","#4B3A8F"],[660,"Ultramarine","#3C5AB8"],[179,"Cobalt Blue Hue","#2E6CC0"],[139,"Cerulean Blue Hue","#2E86C8"],[654,"Turquoise","#1F8EB4"],[327,"Intense Blue (Phthalo Blue)","#1B56A8"],[538,"Prussian Blue","#1A2F6A"],
+[329,"Intense Green (Phthalo Green)","#14A06A"],[696,"Viridian Hue","#1A8A5A"],[235,"Hooker's Green Dark","#4C8A5A"],[312,"Emerald","#1FA05A"],[314,"Hooker's Green Light","#3AA050"],[599,"Sap Green","#5A9A2A"],[552,"Raw Sienna","#D9902E"],[744,"Yellow Ochre","#E0A030"],[554,"Raw Umber","#6A4A2A"],["074","Burnt Sienna","#C0501E"],
+[362,"Light Red","#D9501E"],[317,"Indian Red","#A83A2A"],[676,"Vandyke Brown","#4A2A20"],["076","Burnt Umber","#5A3020"],[609,"Sepia","#5A4A38"],[322,"Indigo","#1E3A5A"],[465,"Payne's Gray","#3A5060"],[331,"Ivory Black","#2A2C24"],[337,"Lamp Black","#2A2A2E"],[150,"Chinese White","#F5F5F2"],
+[341,"Leaf Green","#6CB82A"],[483,"Permanent Green","#2E9A3A"],[476,"Permanent Green Light","#4AAE3A"],[447,"Olive Green","#6A7A2A"],[334,"Jaune Brilliant Light","#E8D0A0"],[601,"Scarlet Lake","#D82A2A"],[686,"Vermilion Hue","#E04A2A"],[205,"Crimson Lake","#A8203A"],[679,"Verditer Blue","#2A8AC0"]],
+"Winton 油畫":[[346,"Lemon Yellow Hue","#F7E83A"],[119,"Cadmium Yellow Pale Hue","#F6D81C"],[149,"Chrome Yellow Hue","#F2C418"],[109,"Cadmium Yellow Hue","#F4AE1A"],[115,"Cadmium Yellow Deep Hue","#F6A81A"],["090","Cadmium Orange Hue","#EE7E1C"],[257,"Flesh Tint","#D88A80"],[603,"Scarlet Lake","#E8341E"],["095","Cadmium Red Hue","#DC3A33"],[682,"Vermilion Hue","#D8302E"],["098","Cadmium Red Deep Hue","#C42A3A"],[480,"Permanent Geranium Lake","#D43048"],[502,"Permanent Rose","#E04A86"],[478,"Permanent Crimson Lake","#8A1A2A"],[468,"Permanent Alizarin Crimson","#A8203A"],[380,"Magenta","#A02A8A"],[194,"Cobalt Violet Hue","#5A2A7A"],[229,"Dioxazine Purple","#3A2A7A"],[138,"Cerulean Blue Hue","#2A80C8"],[179,"Cobalt Blue Hue","#2E6CC0"],[263,"French Ultramarine","#2A52C0"],[516,"Phthalo Blue","#1A4AA0"],[538,"Prussian Blue","#1A2F6A"],[241,"Emerald Green","#1A9A5A"],[483,"Permanent Green Light","#3AA040"],
+[145,"Chrome Green Hue","#8AC030"],[696,"Viridian Hue","#18A0A0"],[459,"Oxide of Chromium","#3A6A30"],[637,"Terre Verte","#2A7A50"],[362,"Light Red","#8A3020"],[599,"Sap Green","#6A8A20"],[422,"Naples Yellow Hue","#EBCB90"],[744,"Yellow Ochre","#C8942A"],[552,"Raw Sienna","#C8822A"],[317,"Indian Red","#B8402C"],["074","Burnt Sienna","#A8401A"],["076","Burnt Umber","#4A2A1E"],[676,"Vandyke Brown","#3A2A20"],[554,"Raw Umber","#3A3024"],[465,"Payne's Gray","#2A3040"],[331,"Ivory Black","#222420"],[337,"Lamp Black","#222224"],[242,"Flake White Hue","#D8D8D4"],[415,"Soft Mixing White","#E8E8E4"],[644,"Titanium White","#F2F2F0"],[748,"Zinc White","#F0F0EE"],["087","Cadmium Lemon Hue","#FFEE10"]]
+};
+const ALL=[];for(const k in D)for(const [n,name,hex] of D[k])ALL.push({n:String(n),name,hex,line:k});
+const q=document.getElementById('q'),out=document.getElementById('out');
+const txt=h=>{const v=parseInt(h.slice(1),16),r=v>>16,g=v>>8&255,b=v&255;return (r*299+g*587+b*114)/1000>150?'#000':'#fff'};
+function render(){
+ const s=q.value.trim().toLowerCase();
+ if(!s){out.innerHTML='<div class="empty">請輸入色號</div>';return}
+ const r=ALL.filter(c=>/^\d+$/.test(s)?c.n.startsWith(s):c.name.toLowerCase().includes(s))
+  .sort((a,b)=>(a.n===s?0:1)-(b.n===s?0:1)||a.n.localeCompare(b.n));
+ out.innerHTML=r.length?r.map(c=>`<div class="card"><div class="sw" style="background:${c.hex};color:${txt(c.hex)}">${c.n}</div><div><div class="nm">${c.name}</div><div class="ln">${c.line} · ${c.n}</div></div></div>`).join(''):'<div class="empty">找不到此色號</div>';
+}
+q.addEventListener('input',render);render();
+</script></body></html>
