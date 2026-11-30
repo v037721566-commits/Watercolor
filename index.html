@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.json">
-<title>W&N 色卡查詢 v1.0</title>
+<title>W&N 色卡查詢 v1.1</title>
 <style>
 :root{--bg:#f4f3ef;--card:#fff;--tx:#1c1c1e;--sub:#6e6e73;--bd:#e0ded8}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--card:#1e1e20;--tx:#f2f2f2;--sub:#9a9aa0;--bd:#333}}
@@ -18,15 +18,16 @@ body{padding:env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 16
 h1{font-size:20px;margin:18px 0 12px}
 h1 small{font-size:13px;font-weight:500;color:var(--sub);margin-left:6px}
 input{width:100%;font-size:28px;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);outline:none}
+.row{display:flex;gap:8px}.row input{flex:1;min-width:0}button#kb{flex:none;width:64px;font-size:16px;font-weight:600;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx)}
 .hint{font-size:12px;color:var(--sub);margin:6px 2px 12px}
 .card{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px;margin-bottom:10px}
 .sw{width:76px;height:76px;border-radius:10px;border:1px solid rgba(128,128,128,.35);flex:none;display:flex;align-items:flex-end;justify-content:center;font-weight:700;font-size:20px;padding-bottom:4px}
 .nm{font-size:17px;font-weight:600}.ln{font-size:12px;color:var(--sub);margin-top:3px}
 .empty{color:var(--sub);text-align:center;margin-top:30px}
 </style></head><body>
-<h1>W&amp;N 色卡查詢<small>v1.0</small></h1>
-<input id="q" type="search" inputmode="numeric" placeholder="輸入色號，例如 074" autocomplete="off" autofocus>
-<div class="hint">支援前幾碼查詢；也可輸入英文名稱。色塊為近似色，僅供參考。</div>
+<h1>W&amp;N 色卡查詢<small>v1.1</small></h1>
+<div class="row"><input id="q" type="search" placeholder="輸入色號或英文名稱" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button id="kb" type="button">123</button></div>
+<div class="hint">色號可輸入前幾碼；名稱可輸入部分英文字（如 sienna、blue）。右側按鈕可切換數字／文字鍵盤。色塊為近似色，僅供參考。</div>
 <div id="out"></div>
 <script>
 const D={
@@ -43,14 +44,16 @@ const D={
 [145,"Chrome Green Hue","#8AC030"],[696,"Viridian Hue","#18A0A0"],[459,"Oxide of Chromium","#3A6A30"],[637,"Terre Verte","#2A7A50"],[362,"Light Red","#8A3020"],[599,"Sap Green","#6A8A20"],[422,"Naples Yellow Hue","#EBCB90"],[744,"Yellow Ochre","#C8942A"],[552,"Raw Sienna","#C8822A"],[317,"Indian Red","#B8402C"],["074","Burnt Sienna","#A8401A"],["076","Burnt Umber","#4A2A1E"],[676,"Vandyke Brown","#3A2A20"],[554,"Raw Umber","#3A3024"],[465,"Payne's Gray","#2A3040"],[331,"Ivory Black","#222420"],[337,"Lamp Black","#222224"],[242,"Flake White Hue","#D8D8D4"],[415,"Soft Mixing White","#E8E8E4"],[644,"Titanium White","#F2F2F0"],[748,"Zinc White","#F0F0EE"],["087","Cadmium Lemon Hue","#FFEE10"]]
 };
 const ALL=[];for(const k in D)for(const [n,name,hex] of D[k])ALL.push({n:String(n),name,hex,line:k});
+const norm=t=>t.toLowerCase().replace(/[^a-z0-9]/g,'');
 const q=document.getElementById('q'),out=document.getElementById('out');
 const txt=h=>{const v=parseInt(h.slice(1),16),r=v>>16,g=v>>8&255,b=v&255;return (r*299+g*587+b*114)/1000>150?'#000':'#fff'};
 function render(){
  const s=q.value.trim().toLowerCase();
  if(!s){out.innerHTML='<div class="empty">請輸入色號</div>';return}
- const r=ALL.filter(c=>/^\d+$/.test(s)?c.n.startsWith(s):c.name.toLowerCase().includes(s))
+ const r=ALL.filter(c=>/^\d+$/.test(s)?c.n.startsWith(s):norm(c.name).includes(norm(s)))
   .sort((a,b)=>(a.n===s?0:1)-(b.n===s?0:1)||a.n.localeCompare(b.n));
  out.innerHTML=r.length?r.map(c=>`<div class="card"><div class="sw" style="background:${c.hex};color:${txt(c.hex)}">${c.n}</div><div><div class="nm">${c.name}</div><div class="ln">${c.line} · ${c.n}</div></div></div>`).join(''):'<div class="empty">找不到此色號</div>';
 }
-q.addEventListener('input',render);render();
+q.addEventListener('input',render);
+const kb=document.getElementById('kb');kb.onclick=()=>{const n=q.inputMode==='numeric';q.inputMode=n?'text':'numeric';kb.textContent=n?'123':'ABC';q.blur();q.focus()};render();
 </script></body></html>
