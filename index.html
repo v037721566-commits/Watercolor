@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.json">
-<title>W&N 色卡查詢 v1.3</title>
+<title>W&N 色卡查詢 v1.4</title>
 <style>
 :root{--bg:#f4f3ef;--card:#fff;--tx:#1c1c1e;--sub:#6e6e73;--bd:#e0ded8}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--card:#1e1e20;--tx:#f2f2f2;--sub:#9a9aa0;--bd:#333}}
@@ -30,12 +30,18 @@ input{width:100%;font-size:28px;padding:12px 14px;border:1px solid var(--bd);bor
 .st{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:4px}.st input{width:22px;height:22px;margin:0}
 #lf{display:none;gap:8px;margin-bottom:10px}#lf select{flex:1;font-size:16px;padding:10px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}#lf button{font-size:16px;font-weight:600;padding:10px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx)}
 .cnt{font-size:13px;color:var(--sub);margin:2px 2px 10px}
+.wide{width:100%;margin:0 0 12px;padding:10px;font-size:16px;font-weight:600;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx)}
+#dv{display:none}#dv button{display:block;width:100%;margin-bottom:10px;padding:13px;font-size:16px;font-weight:600;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx)}#dv button.red{color:#ff3b30}
+#dv textarea{width:100%;height:110px;font-size:13px;padding:10px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);margin-bottom:10px}
+.gh{font-size:13px;font-weight:700;color:var(--sub);margin:14px 2px 8px}
 </style></head><body>
-<h1>W&amp;N 色卡查詢<small>v1.3</small></h1>
-<div class="tabs"><button id="t1" class="on">查詢</button><button id="t2">清單</button></div>
+<h1>W&amp;N 色卡查詢<small>v1.4</small></h1>
+<div class="tabs"><button id="t1" class="on">查詢</button><button id="t2">清單</button><button id="t3">資料</button></div>
 <div id="lf"><select id="sel"><option value="re">需補貨（♥ 且沒存貨）</option><option value="h">所有愛心 ♥</option><option value="st">有存貨 ✓</option><option value="ns">沒存貨</option><option value="any">所有已標記</option></select><button id="cp">複製</button></div>
 <div class="row"><input id="q" type="search" placeholder="輸入色號或英文名稱" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button id="kb" type="button">123</button></div>
 <div class="hint" id="hint">色號可輸入前幾碼；名稱可輸入部分英文字（如 sienna、blue）。右側按鈕可切換數字／文字鍵盤。色塊為近似色，僅供參考。</div>
+<button id="all" class="wide">顯示全部色票</button>
+<div id="dv"><button id="ex">匯出備份檔</button><button id="exc">複製備份文字</button><button id="imf">從檔案匯入</button><input id="file" type="file" accept=".json,application/json" hidden><textarea id="ta" placeholder="要用文字匯入時，把備份文字貼在這裡"></textarea><button id="imt">從上方文字匯入</button><button id="clr" class="red">清除所有標記</button><div class="cnt" id="info"></div></div>
 <div id="out"></div>
 <script>
 const D={
@@ -57,7 +63,8 @@ ALL.forEach((c,i)=>{c.i=i;c.k=c.line+'|'+c.n});
 let S={};try{S=JSON.parse(localStorage.getItem('wn_state')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('wn_state',JSON.stringify(S))}catch(e){}};
 let q=document.getElementById('q');const out=document.getElementById('out');
-let view='q';
+const ALL_ORDER=Object.keys(D);
+let view='q',showAll=false;
 const txt=h=>{const v=parseInt(h.slice(1),16),r=v>>16,g=v>>8&255,b=v&255;return (r*299+g*587+b*114)/1000>150?'#000':'#fff'};
 const st=c=>S[c.k]||{};
 function card(c){const o=st(c);return `<div class="card"><div class="sw" style="background:${c.hex};color:${txt(c.hex)}">${c.n}</div><div class="mid"><div class="nm">${c.name}</div><div class="ln">${c.line} · ${c.n}</div></div><div class="act"><button class="hb ${o.h?'on':''}" data-h="${c.i}">${o.h?'♥':'♡'}</button><label class="st"><input type="checkbox" data-s="${c.i}" ${o.s?'checked':''}>存貨</label></div></div>`}
@@ -65,6 +72,8 @@ function listItems(){const m=document.getElementById('sel').value;
  return ALL.filter(c=>{const o=st(c);return m==='re'?o.h&&!o.s:m==='h'?o.h:m==='st'?o.s:m==='ns'?(o.h||o.s)&&!o.s:(o.h||o.s)}).sort((a,b)=>a.line.localeCompare(b.line)||a.n.localeCompare(b.n))}
 function render(){
  if(view==='l'){const r=listItems();out.innerHTML=`<div class="cnt">共 ${r.length} 筆</div>`+(r.length?r.map(card).join(''):'<div class="empty">目前沒有符合的色號</div>');return}
+ if(view==='d'){out.innerHTML='';info();return}
+ if(showAll){let h='',L='';const r=ALL.slice().sort((a,b)=>ALL_ORDER.indexOf(a.line)-ALL_ORDER.indexOf(b.line)||a.n.localeCompare(b.n));r.forEach(c=>{if(c.line!==L){L=c.line;h+=`<div class="gh">${L}</div>`}h+=card(c)});out.innerHTML=`<div class="cnt">共 ${r.length} 筆</div>`+h;return}
  const s=q.value.trim().toLowerCase();
  if(!s){out.innerHTML='<div class="empty">請輸入色號</div>';return}
  const r=ALL.filter(c=>/^\d+$/.test(s)?c.n.startsWith(s):norm(c.name).includes(norm(s)))
@@ -73,20 +82,35 @@ function render(){
 }
 out.addEventListener('click',e=>{const h=e.target.closest('[data-h]');if(!h)return;const c=ALL[h.dataset.h];(S[c.k]=S[c.k]||{}).h=st(c).h?0:1;save();render()});
 out.addEventListener('change',e=>{const t=e.target.dataset.s;if(t===undefined)return;const c=ALL[t];(S[c.k]=S[c.k]||{}).s=e.target.checked?1:0;save();render()});
-function setView(v){view=v;document.getElementById('t1').classList.toggle('on',v==='q');document.getElementById('t2').classList.toggle('on',v==='l');
+function info(){const n=Object.values(S).filter(o=>o.h||o.s).length;document.getElementById('info').textContent='目前已標記 '+n+' 筆'}
+function setView(v){view=v;['q','l','d'].forEach((x,i)=>document.getElementById('t'+(i+1)).classList.toggle('on',v===x));
  document.querySelector('.row').style.display=v==='q'?'flex':'none';document.getElementById('hint').style.display=v==='q'?'block':'none';
- document.getElementById('lf').style.display=v==='l'?'flex':'none';render()}
+ document.getElementById('all').style.display=v==='q'?'block':'none';
+ document.getElementById('lf').style.display=v==='l'?'flex':'none';document.getElementById('dv').style.display=v==='d'?'block':'none';render()}
+document.getElementById('t3').onclick=()=>setView('d');
+document.getElementById('all').onclick=function(){showAll=!showAll;this.textContent=showAll?'返回查詢':'顯示全部色票';render()};
+const bk=()=>JSON.stringify({app:'wn-colors',ver:'1.4',data:S});
+function imp(t){try{const o=JSON.parse(t),d=o.data||o;if(typeof d!=='object'||Array.isArray(d))throw 0;
+ if(!confirm('匯入會覆蓋目前所有標記，確定嗎？'))return;S=d;save();info();alert('匯入完成')}catch(e){alert('格式不正確，無法匯入')}}
+document.getElementById('ex').onclick=async()=>{const t=bk(),f=new File([t],'wn-colors-backup.json',{type:'application/json'});
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return}
+ const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)};
+document.getElementById('exc').onclick=async()=>{const t=bk();try{await navigator.clipboard.writeText(t);alert('已複製備份文字')}catch(e){document.getElementById('ta').value=t;alert('請長按文字框全選複製')}};
+document.getElementById('imf').onclick=()=>document.getElementById('file').click();
+document.getElementById('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>imp(r.result);r.readAsText(f);e.target.value=''};
+document.getElementById('imt').onclick=()=>imp(document.getElementById('ta').value);
+document.getElementById('clr').onclick=()=>{if(confirm('確定清除所有愛心與存貨標記？此動作無法復原。')){S={};save();info()}};
 document.getElementById('t1').onclick=()=>setView('q');document.getElementById('t2').onclick=()=>setView('l');
 document.getElementById('sel').onchange=render;
 document.getElementById('cp').onclick=async()=>{const r=listItems();const t=document.getElementById('sel').selectedOptions[0].text+'\n'+r.map(c=>`${c.line} ${c.n} ${c.name}`).join('\n');
  try{await navigator.clipboard.writeText(t);alert('已複製 '+r.length+' 筆')}catch(e){prompt('請長按全選複製',t)}};
-q.addEventListener('input',render);
+const onIn=()=>{if(showAll){showAll=false;document.getElementById('all').textContent='顯示全部色票'}render()};q.addEventListener('input',onIn);
 const kb=document.getElementById('kb');let mode='text';
 kb.onclick=()=>{mode=mode==='text'?'numeric':'text';
  const n=document.createElement('input');n.id='q';n.type='search';n.value=q.value;
  n.setAttribute('inputmode',mode);n.placeholder=q.placeholder;n.autocomplete='off';
  n.setAttribute('autocapitalize','off');n.setAttribute('autocorrect','off');n.spellcheck=false;
- q.replaceWith(n);q=n;q.addEventListener('input',render);q.focus();
+ q.replaceWith(n);q=n;const onIn=()=>{if(showAll){showAll=false;document.getElementById('all').textContent='顯示全部色票'}render()};q.addEventListener('input',onIn);q.focus();
  kb.textContent=mode==='text'?'123':'ABC';};
 render();
 </script></body></html>
