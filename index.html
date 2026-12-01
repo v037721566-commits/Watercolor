@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.json">
-<title>W&N 色卡查詢 v1.10.1</title>
+<title>W&N 色卡查詢 v1.10.2</title>
 <style>
 :root{--bg:#f4f3ef;--card:#fff;--tx:#1c1c1e;--sub:#6e6e73;--bd:#e0ded8}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--card:#1e1e20;--tx:#f2f2f2;--sub:#9a9aa0;--bd:#333}}
@@ -56,7 +56,7 @@ select.wide{appearance:none;-webkit-appearance:none;text-align:center}
 #dv .dm button{width:auto;margin:0;padding:8px 10px;font-size:14px;color:#ff3b30}#dv .dg>button{margin:4px 0 0;padding:10px;font-size:15px}
 .dg{overflow:hidden}.dm input[type=radio]{width:22px;height:22px;padding:0;margin:0;flex:none;font-size:16px}
 .dm .t{overflow:hidden;word-break:break-word}.dm button{flex:none}
-#pk{display:none;position:fixed;inset:0;background:#111;z-index:20;flex-direction:column;color:#fff;font-family:-apple-system,"PingFang TC",sans-serif}
+#pk{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;display:none;position:fixed;inset:0;background:#111;z-index:20;flex-direction:column;color:#fff;font-family:-apple-system,"PingFang TC",sans-serif}
 #pk .ph{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px}
 #pk .ph button,#pk .pz button{font-size:16px;font-weight:600;padding:9px 14px;border:1px solid #666;border-radius:10px;background:#2a2a2c;color:#fff}
 #pk .ph button.pri{background:#0a84ff;border-color:#0a84ff;margin-left:auto}
@@ -70,7 +70,7 @@ select.wide{appearance:none;-webkit-appearance:none;text-align:center}
 #pk .pz{display:flex;align-items:center;gap:10px;padding:10px 12px calc(env(safe-area-inset-bottom) + 10px)}
 #pk input[type=range]{flex:1;width:auto;padding:0;border:0;background:none;font-size:16px}
 </style></head><body>
-<h1>W&amp;N 色卡查詢<small>v1.10.1</small></h1>
+<h1>W&amp;N 色卡查詢<small>v1.10.2</small></h1>
 <div class="tabs"><button id="t1" class="on">查詢</button><button id="t2">清單</button><button id="t3">新增</button><button id="t4">資料</button></div>
 <div id="lf"><select id="sel"><option value="re">需補貨（♥ 且沒存貨）</option><option value="h">所有愛心 ♥</option><option value="st">有存貨 ✓</option><option value="ns">沒存貨</option><option value="any">所有已標記</option></select><button id="cp">複製</button></div>
 <div class="row"><input id="q" type="search" placeholder="輸入色號或英文名稱" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button id="kb" type="button">123</button></div>
@@ -241,7 +241,7 @@ document.getElementById('dres').onclick=()=>{if(!Object.keys(H).length){alert('�
 
 document.querySelectorAll('.dd').forEach(b=>b.onclick=()=>{dshow=false;document.getElementById('dg').innerHTML='';document.querySelectorAll('.dd').forEach(x=>x.style.display='none')});
 const pk=document.getElementById('pk'),pv=document.getElementById('pv'),pc=document.getElementById('pc'),pe=document.getElementById('pe'),pr=document.getElementById('pr');
-let pw=1,ph=1,sc0=1,sc=1,tx=0,ty=0,ix=0,iy=0,cur='#000000',pcb=null,pmode=null,ptrs=new Map(),plast={x:0,y:0},pmoved=0,pld=1,plc={x:0,y:0};
+let poffx=0,poffy=0,pw=1,ph=1,sc0=1,sc=1,tx=0,ty=0,ix=0,iy=0,cur='#000000',pcb=null,pmode=null,ptrs=new Map(),plast={x:0,y:0},pmoved=0,pld=1,plc={x:0,y:0};
 const cl=(v,a,b)=>Math.min(b,Math.max(a,v));
 function sample(){const x=cl(Math.round(ix)-1,0,Math.max(0,pw-3)),y=cl(Math.round(iy)-1,0,Math.max(0,ph-3)),d=pc.getContext('2d').getImageData(x,y,Math.min(3,pw),Math.min(3,ph)).data;let R=0,G=0,B=0,n=d.length/4;for(let i=0;i<d.length;i+=4){R+=d[i];G+=d[i+1];B+=d[i+2]}
  cur='#'+[R,G,B].map(v=>Math.round(v/n).toString(16).padStart(2,'0')).join('');document.getElementById('pcol').style.background=cur;document.getElementById('phx').textContent=cur.toUpperCase()}
@@ -253,10 +253,10 @@ function openPicker(f,cb){const im=new Image();im.onload=()=>{const m=Math.min(1
 const ppos=e=>{const r=pv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
 pv.onpointerdown=e=>{pv.setPointerCapture(e.pointerId);const p=ppos(e);ptrs.set(e.pointerId,p);
  if(ptrs.size===2){pmode='pinch';const [a,b]=[...ptrs.values()];pld=Math.hypot(a.x-b.x,a.y-b.y)||1;plc={x:(a.x+b.x)/2,y:(a.y+b.y)/2}}
- else if(e.target.closest('#pe .hd'))pmode='drop';else{pmode='pan';pmoved=0}
+ else if(Math.hypot(p.x-(tx+ix*sc),p.y-(ty+iy*sc+66))<40||Math.hypot(p.x-(tx+ix*sc),p.y-(ty+iy*sc))<30){pmode='drop';poffx=p.x-(tx+ix*sc);poffy=p.y-(ty+iy*sc)}else{pmode='pan';pmoved=0}
  plast=p};
 pv.onpointermove=e=>{if(!ptrs.has(e.pointerId))return;const p=ppos(e);ptrs.set(e.pointerId,p);
- if(pmode==='drop'){ix=cl((p.x-tx)/sc,0,pw-1);iy=cl((p.y-66-ty)/sc,0,ph-1);papply()}
+ if(pmode==='drop'){ix=cl((p.x-poffx-tx)/sc,0,pw-1);iy=cl((p.y-poffy-ty)/sc,0,ph-1);papply()}
  else if(pmode==='pan'){tx+=p.x-plast.x;ty+=p.y-plast.y;pmoved+=Math.abs(p.x-plast.x)+Math.abs(p.y-plast.y);papply()}
  else if(pmode==='pinch'&&ptrs.size===2){const [a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y)||1,c={x:(a.x+b.x)/2,y:(a.y+b.y)/2};tx+=c.x-plc.x;ty+=c.y-plc.y;zoomAt(c.x,c.y,sc*d/pld);pld=d;plc=c}
  plast=p};
