@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.json">
-<title>W&N 色卡查詢 v1.10</title>
+<title>W&N 色卡查詢 v1.10.1</title>
 <style>
 :root{--bg:#f4f3ef;--card:#fff;--tx:#1c1c1e;--sub:#6e6e73;--bd:#e0ded8}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--card:#1e1e20;--tx:#f2f2f2;--sub:#9a9aa0;--bd:#333}}
@@ -70,7 +70,7 @@ select.wide{appearance:none;-webkit-appearance:none;text-align:center}
 #pk .pz{display:flex;align-items:center;gap:10px;padding:10px 12px calc(env(safe-area-inset-bottom) + 10px)}
 #pk input[type=range]{flex:1;width:auto;padding:0;border:0;background:none;font-size:16px}
 </style></head><body>
-<h1>W&amp;N 色卡查詢<small>v1.10</small></h1>
+<h1>W&amp;N 色卡查詢<small>v1.10.1</small></h1>
 <div class="tabs"><button id="t1" class="on">查詢</button><button id="t2">清單</button><button id="t3">新增</button><button id="t4">資料</button></div>
 <div id="lf"><select id="sel"><option value="re">需補貨（♥ 且沒存貨）</option><option value="h">所有愛心 ♥</option><option value="st">有存貨 ✓</option><option value="ns">沒存貨</option><option value="any">所有已標記</option></select><button id="cp">複製</button></div>
 <div class="row"><input id="q" type="search" placeholder="輸入色號或英文名稱" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button id="kb" type="button">123</button></div>
@@ -230,7 +230,7 @@ function dupList(){const cr=document.getElementById('dsel').value,m={};
   return `<div class="dg">`+grp.map(c=>{const o=st(c);return `<div class="dm"><input type="radio" name="g${gi}" value="${c.i}" ${c.i===kp?'checked':''}><div class="sw" style="${swS(c.hex,c.img)};color:${c.img?'#fff;text-shadow:0 0 3px #000':txt(c.hex)}">${c.n}</div><div class="t"><b>${c.name}</b>${c.brand} · ${c.line}${o.h?' ♥':''}${o.s?' ✓':''}</div><button data-x="${c.i}">刪除</button></div>`}).join('')+`<button data-m="${gi}">合併為選取的一個</button></div>`}).join('')}
 function rmItem(c){if(c.custom){const j=C.findIndex(z=>z.line===c.line&&String(z.n)===c.n);if(j>=0)C.splice(j,1);saveC()}else{H[c.k]=1;saveH()}delete S[c.k];delete O[c.k];save();saveO()}
 document.getElementById('dfind').onclick=()=>{dshow=true;dupList()};
-document.getElementById('dsel').onchange=()=>{if(dshow)dupList()};
+document.getElementById('dsel').onchange=()=>{dshow=true;dupList()};
 document.getElementById('dg').onclick=e=>{const x=e.target.closest('[data-x]'),m=e.target.closest('[data-m]');
  if(x){const c=ALL[x.dataset.x];if(!confirm('刪除 '+c.brand+' '+c.line+' '+c.n+' '+c.name+'？'))return;rmItem(c);build();info();return}
  if(m){const grp=DG[m.dataset.m],r=document.querySelector(`input[name="g${m.dataset.m}"]:checked`);if(!r)return;const keep=ALL[r.value],others=grp.filter(c=>c!==keep);
