@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.json">
-<title>W&N 色卡查詢 v1.9</title>
+<title>W&N 色卡查詢 v1.9.1</title>
 <style>
 :root{--bg:#f4f3ef;--card:#fff;--tx:#1c1c1e;--sub:#6e6e73;--bd:#e0ded8}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--card:#1e1e20;--tx:#f2f2f2;--sub:#9a9aa0;--bd:#333}}
@@ -54,8 +54,10 @@ select.wide{appearance:none;-webkit-appearance:none;text-align:center}
 .dg{border:1px solid var(--bd);border-radius:14px;padding:8px;margin-bottom:12px;background:var(--card)}
 .dm{display:flex;align-items:center;gap:8px;margin-bottom:8px}.dm .sw{width:48px;height:48px;font-size:12px;padding-bottom:2px;flex:none}.dm .t{flex:1;min-width:0;font-size:13px}.dm .t b{display:block;font-size:15px}
 #dv .dm button{width:auto;margin:0;padding:8px 10px;font-size:14px;color:#ff3b30}#dv .dg>button{margin:4px 0 0;padding:10px;font-size:15px}
+.dg{overflow:hidden}.dm input[type=radio]{width:22px;height:22px;padding:0;margin:0;flex:none;font-size:16px}
+.dm .t{overflow:hidden;word-break:break-word}.dm button{flex:none}
 </style></head><body>
-<h1>W&amp;N 色卡查詢<small>v1.9</small></h1>
+<h1>W&amp;N 色卡查詢<small>v1.9.1</small></h1>
 <div class="tabs"><button id="t1" class="on">查詢</button><button id="t2">清單</button><button id="t3">新增</button><button id="t4">資料</button></div>
 <div id="lf"><select id="sel"><option value="re">需補貨（♥ 且沒存貨）</option><option value="h">所有愛心 ♥</option><option value="st">有存貨 ✓</option><option value="ns">沒存貨</option><option value="any">所有已標記</option></select><button id="cp">複製</button></div>
 <div class="row"><input id="q" type="search" placeholder="輸入色號或英文名稱" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button id="kb" type="button">123</button></div>
