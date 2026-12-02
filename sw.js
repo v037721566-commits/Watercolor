@@ -1,6 +1,6 @@
-const V='water-colors-v2.3';
+const V='water-colors-v2.5';
 const CORE=['./','index.html','manifest.json','icon.png','icon-192.png','icon-512.png'];
-const IMGS=['general-1','general-2','general-3','granulating','luminous','chromashine','chromapearl','nightfall','pearlsilver','pearlgold'].map(n=>'img/'+n+'.jpg');
+const IMGS=['general-1','general-2','general-3','granulating','luminous','chromashine','chromapearl','nightfall','pearlsilver','pearlgold','wn-s1-1','wn-s1-2','wn-s1-3','wn-s2','wn-s3','wn-s4','wn-cotman'].map(n=>'img/'+n+'.jpg');
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(async c=>{await c.addAll(CORE).catch(()=>{});await Promise.allSettled(IMGS.map(u=>c.add(u)))}))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
