@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.json">
-<title>水彩色票 v2.1</title>
+<title>水彩色票 v2.2</title>
 <style>
 :root{--bg:#f4f3ef;--card:#fff;--tx:#1c1c1e;--sub:#6e6e73;--bd:#e0ded8}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--card:#1e1e20;--tx:#f2f2f2;--sub:#9a9aa0;--bd:#333}}
@@ -76,7 +76,7 @@ select.wide{appearance:none;-webkit-appearance:none;text-align:center}
 #ivx{align-self:flex-end;margin:calc(env(safe-area-inset-top) + 8px) 12px 8px;font-size:18px;font-weight:600;padding:8px 14px;border:1px solid #666;border-radius:10px;background:#2a2a2c;color:#fff}
 #ivs{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;background:#fff}#ivs img{display:block;width:100%;height:auto}#ivs.big img{width:250%;max-width:none}
 </style></head><body>
-<h1>水彩色票<small>v2.1</small></h1>
+<h1>水彩色票<small>v2.2</small></h1>
 <div class="tabs"><button id="t1" class="on">查詢</button><button id="t2">清單</button><button id="t3">新增</button><button id="t4">資料</button></div>
 <div id="lf"><select id="sel"><option value="re">需補貨（♥ 且沒存貨）</option><option value="h">所有愛心 ♥</option><option value="st">有存貨 ✓</option><option value="ns">沒存貨</option><option value="any">所有已標記</option></select><button id="cp">複製</button></div>
 <div class="row"><input id="q" type="search" placeholder="輸入色號或英文名稱" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button id="kb" type="button">123</button></div>
@@ -101,7 +101,7 @@ select.wide{appearance:none;-webkit-appearance:none;text-align:center}
 <button id="eu">上傳照片取色</button><input id="ef" type="file" accept="image/*" hidden><canvas id="ecv"></canvas>
 <label class="st"><input type="checkbox" id="esi">同時把取色處存成色票圖片</label>
 <button id="erm">移除色票圖片</button><button id="esv" class="pri">儲存</button><button id="ers">還原預設顏色</button><button id="ecl">取消</button></div></div>
-<div id="pk"><div class="ph"><button id="pcl">取消</button><div id="pcol"></div><span id="phx">#------</span><span style="font-size:11px;opacity:.6">v2.1</span><button id="pok" class="pri">使用此顏色</button></div>
+<div id="pk"><div class="ph"><button id="pcl">取消</button><div id="pcol"></div><span id="phx">#------</span><span style="font-size:11px;opacity:.6">v2.2</span><button id="pok" class="pri">使用此顏色</button></div>
 <div id="pv"><canvas id="pc"></canvas><div id="pe"><div class="ring"></div><div class="ln2"></div><div class="hd">⌖</div></div></div>
 <div class="pz"><button id="pm">－</button><input type="range" id="pr" min="0.8" max="16" step="0.1" value="1"><button id="pp">＋</button><button id="pt">拖曳：滴管</button></div></div>
 <div id="iv"><button id="ivx">✕ 關閉</button><div id="ivs"><img id="ivi" alt=""></div></div>
@@ -158,8 +158,9 @@ function card(c){const o=st(c);return `<div class="card"><div class="sw" data-e=
 function listItems(){const m=document.getElementById('sel').value;
  return ALL.filter(c=>{const o=st(c);return m==='re'?o.h&&!o.s:m==='h'?o.h:m==='st'?o.s:m==='ns'?(o.h||o.s)&&!o.s:(o.h||o.s)}).sort((a,b)=>a.line.localeCompare(b.line)||a.n.localeCompare(b.n))}
 const bfOk=c=>{const v=document.getElementById('bf').value,l=document.getElementById('sf').value;return (!v||c.brand===v)&&(!l||c.line===l)};
-const IMGS={'一般色':['img/general-1.jpg','img/general-2.jpg','img/general-3.jpg'],'沉澱分離色':['img/granulating.jpg'],'螢光色':['img/luminous.jpg'],'不透明偏光色':['img/chromashine.jpg'],'透明偏光色':['img/chromapearl.jpg'],'夜幕色':['img/nightfall.jpg'],'珍珠銀色':['img/pearlsilver.jpg'],'珍珠金色':['img/pearlgold.jpg']};
-const descH=l=>DESC[l]?`<div class="ds">${DESC[l]}</div>`+(IMGS[l]?`<div class="ims">`+IMGS[l].map(u=>`<img class="zi" loading="lazy" src="${u}" alt="${l}色票圖">`).join('')+`<div class="cap">色票圖，點一下可放大</div></div>`:''):'';
+const IMGS={'一般色':[['general-1',1602],['general-2',1586],['general-3',1212]],'沉澱分離色':[['granulating',974]],'螢光色':[['luminous',415]],'不透明偏光色':[['chromashine',772]],'透明偏光色':[['chromapearl',772]],'夜幕色':[['nightfall',195]],'珍珠銀色':[['pearlsilver',772]],'珍珠金色':[['pearlgold',772]]};
+function imgErr(el){if(!el.dataset.t){el.dataset.t=1;el.src=el.src.replace('/img/','/');return}const n=el.getAttribute('data-n');const d=document.createElement('div');d.className='cap';d.style.color='#ff3b30';d.textContent='找不到圖片 '+n+'.jpg，請確認已上傳到 img 資料夾';el.replaceWith(d)}
+const descH=l=>DESC[l]?`<div class="ds">${DESC[l]}</div>`+(IMGS[l]?`<div class="ims">`+IMGS[l].map(([n,h])=>`<img class="zi" data-n="${n}" src="img/${n}.jpg" style="aspect-ratio:1300/${h}" onerror="imgErr(this)" alt="${l}色票圖">`).join('')+`<div class="cap">色票圖，點一下可放大</div></div>`:''):'';
 function fillSf(){const sf=document.getElementById('sf'),b=document.getElementById('bf').value,v=sf.value,ls=[...new Set(ALL.filter(c=>!b||c.brand===b).map(c=>c.line))];sf.innerHTML='<option value="">全部色系</option>'+ls.map(x=>`<option>${x}</option>`).join('');sf.value=ls.includes(v)?v:''}
 function render(){
  if(view==='l'){const r=listItems();out.innerHTML=`<div class="cnt">共 ${r.length} 筆</div>`+(r.length?r.map(card).join(''):'<div class="empty">目前沒有符合的色號</div>');return}
