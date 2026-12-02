@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.json">
-<title>水彩色票 v2.2</title>
+<title>水彩色票 v2.3</title>
 <style>
 :root{--bg:#f4f3ef;--card:#fff;--tx:#1c1c1e;--sub:#6e6e73;--bd:#e0ded8}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--card:#1e1e20;--tx:#f2f2f2;--sub:#9a9aa0;--bd:#333}}
@@ -76,7 +76,7 @@ select.wide{appearance:none;-webkit-appearance:none;text-align:center}
 #ivx{align-self:flex-end;margin:calc(env(safe-area-inset-top) + 8px) 12px 8px;font-size:18px;font-weight:600;padding:8px 14px;border:1px solid #666;border-radius:10px;background:#2a2a2c;color:#fff}
 #ivs{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;background:#fff}#ivs img{display:block;width:100%;height:auto}#ivs.big img{width:250%;max-width:none}
 </style></head><body>
-<h1>水彩色票<small>v2.2</small></h1>
+<h1>水彩色票<small>v2.3</small></h1>
 <div class="tabs"><button id="t1" class="on">查詢</button><button id="t2">清單</button><button id="t3">新增</button><button id="t4">資料</button></div>
 <div id="lf"><select id="sel"><option value="re">需補貨（♥ 且沒存貨）</option><option value="h">所有愛心 ♥</option><option value="st">有存貨 ✓</option><option value="ns">沒存貨</option><option value="any">所有已標記</option></select><button id="cp">複製</button></div>
 <div class="row"><input id="q" type="search" placeholder="輸入色號或英文名稱" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button id="kb" type="button">123</button></div>
@@ -101,7 +101,7 @@ select.wide{appearance:none;-webkit-appearance:none;text-align:center}
 <button id="eu">上傳照片取色</button><input id="ef" type="file" accept="image/*" hidden><canvas id="ecv"></canvas>
 <label class="st"><input type="checkbox" id="esi">同時把取色處存成色票圖片</label>
 <button id="erm">移除色票圖片</button><button id="esv" class="pri">儲存</button><button id="ers">還原預設顏色</button><button id="ecl">取消</button></div></div>
-<div id="pk"><div class="ph"><button id="pcl">取消</button><div id="pcol"></div><span id="phx">#------</span><span style="font-size:11px;opacity:.6">v2.2</span><button id="pok" class="pri">使用此顏色</button></div>
+<div id="pk"><div class="ph"><button id="pcl">取消</button><div id="pcol"></div><span id="phx">#------</span><span style="font-size:11px;opacity:.6">v2.3</span><button id="pok" class="pri">使用此顏色</button></div>
 <div id="pv"><canvas id="pc"></canvas><div id="pe"><div class="ring"></div><div class="ln2"></div><div class="hd">⌖</div></div></div>
 <div class="pz"><button id="pm">－</button><input type="range" id="pr" min="0.8" max="16" step="0.1" value="1"><button id="pp">＋</button><button id="pt">拖曳：滴管</button></div></div>
 <div id="iv"><button id="ivx">✕ 關閉</button><div id="ivs"><img id="ivi" alt=""></div></div>
@@ -166,13 +166,15 @@ function render(){
  if(view==='l'){const r=listItems();out.innerHTML=`<div class="cnt">共 ${r.length} 筆</div>`+(r.length?r.map(card).join(''):'<div class="empty">目前沒有符合的色號</div>');return}
  if(view==='d'||view==='a'){out.innerHTML='';view==='d'?info():avList();return}
  if(showAll){let h='',L='';const r=ALL.filter(bfOk).sort((a,b)=>ALL_ORDER.indexOf(a.line)-ALL_ORDER.indexOf(b.line)||a.n.localeCompare(b.n));r.forEach(c=>{if(c.brand+c.line!==L){L=c.brand+c.line;h+=`<div class="gh">${c.brand} · ${c.line}</div>`+descH(c.line)}h+=card(c)});out.innerHTML=`<div class="cnt">共 ${r.length} 筆</div>`+h;return}
- const s=q.value.trim().toLowerCase();
+ const s=(document.getElementById('q')||q).value.trim().toLowerCase();
  if(!s){const sv=document.getElementById('sf').value;if(sv){const r=ALL.filter(bfOk).sort((a,b)=>a.n.localeCompare(b.n));out.innerHTML=descH(sv)+`<div class="cnt">共 ${r.length} 筆</div>`+r.map(card).join('');return}out.innerHTML='<div class="empty">請輸入色號或名稱，或選擇色系</div>';return}
  const m=s.match(/^(?:w{1,2}|wg|g)?(\d+)$/),dg=m&&m[1],ns=x=>(x||'').toLowerCase().replace(/^w*g?/,'');
  const r=ALL.filter(bfOk).filter(c=>dg?[c.n,...(c.alt?c.alt.split(' '):[])].some(x=>ns(x).startsWith(dg)):norm(c.name).includes(norm(s)))
   .sort((a,b)=>((dg&&ns(a.n)===dg)?0:1)-((dg&&ns(b.n)===dg)?0:1)||a.n.localeCompare(b.n));
- out.innerHTML=r.length?r.map(card).join(''):'<div class="empty">找不到此色號</div>';
+ const fb=document.getElementById('bf').value,fs=document.getElementById('sf').value,flt=(fb||fs)?`<div class="cnt">篩選：${[fb,fs].filter(Boolean).join(' · ')}　<a href="#" data-clr="1" style="color:#0a84ff">清除篩選</a></div>`:'';
+ out.innerHTML=flt+(r.length?r.map(card).join(''):'<div class="empty">'+(flt?'此篩選範圍內找不到':'找不到')+'「'+s.replace(/[<>&]/g,'')+'」</div>');
 }
+out.addEventListener('click',e=>{if(!e.target.closest('[data-clr]'))return;e.preventDefault();document.getElementById('bf').value='';fillSf();document.getElementById('sf').value='';render()});
 out.addEventListener('click',e=>{const h=e.target.closest('[data-h]');if(!h)return;const c=ALL[h.dataset.h];(S[c.k]=S[c.k]||{}).h=st(c).h?0:1;save();render()});
 out.addEventListener('change',e=>{const t=e.target.dataset.s;if(t===undefined)return;const c=ALL[t];(S[c.k]=S[c.k]||{}).s=e.target.checked?1:0;save();render()});
 function info(){const n=Object.values(S).filter(o=>o.h||o.s).length;document.getElementById('info').textContent='目前已標記 '+n+' 筆'+(Object.keys(H).length?'，已隱藏 '+Object.keys(H).length+' 筆內建色票':'');if(dshow)dupList()}
@@ -210,6 +212,7 @@ document.getElementById('sel').onchange=render;document.getElementById('bf').onc
 document.getElementById('cp').onclick=async()=>{const r=listItems();const t=document.getElementById('sel').selectedOptions[0].text+'\n'+r.map(c=>`${c.line} ${c.n} ${c.name}`).join('\n');
  try{await navigator.clipboard.writeText(t);alert('已複製 '+r.length+' 筆')}catch(e){prompt('請長按全選複製',t)}};
 const onIn=()=>{if(showAll){showAll=false;document.getElementById('all').textContent='顯示全部色票'}render()};q.addEventListener('input',onIn);
+['input','keyup','change','search'].forEach(ev=>document.addEventListener(ev,e=>{if(e.target&&e.target.id==='q'&&view==='q')onIn()}));
 const kb=document.getElementById('kb');let mode='text';
 kb.onclick=()=>{mode=mode==='text'?'numeric':'text';
  const n=document.createElement('input');n.id='q';n.type='search';n.value=q.value;
