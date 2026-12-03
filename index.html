@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.json">
-<title>水彩色票 v2.9</title>
+<title>水彩色票 v2.11</title>
 <style>
 :root{--bg:#f4f3ef;--card:#fff;--tx:#1c1c1e;--sub:#6e6e73;--bd:#e0ded8}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--card:#1e1e20;--tx:#f2f2f2;--sub:#9a9aa0;--bd:#333}}
@@ -87,10 +87,13 @@ select.wide{appearance:none;-webkit-appearance:none;text-align:center}
 #cmtabs{display:flex;gap:6px}#cmtabs button.on{background:#0a84ff;border-color:#0a84ff}
 #cmp input[type=range]{flex:1;width:auto;padding:0;border:0;background:none;font-size:16px;min-width:60px}
 html,body,button,input,select,label,a,#cmp,#pk,#md{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#av .del,#cl .del{width:auto!important;margin:0!important;padding:6px 10px!important;font-size:13px!important;flex:none}
+#cl .card{cursor:pointer}
+#mf{display:none;margin-bottom:6px}#mf input{margin-bottom:8px}#mf .h{font-size:12px;color:var(--sub);margin:0 2px 6px}
 </style></head><body>
-<h1>水彩色票<small>v2.9</small></h1>
+<h1>水彩色票<small>v2.11</small></h1>
 <div class="tabs"><button id="t1" class="on">查詢</button><button id="t2">清單</button><button id="t3">新增</button><button id="t4">資料</button></div>
-<div id="lf"><select id="sel"><option value="re">需補貨（♥ 且沒存貨）</option><option value="h">所有愛心 ♥</option><option value="st">有存貨 ✓</option><option value="ns">沒存貨</option><option value="any">所有已標記</option></select><button id="cp">複製</button></div>
+<div id="lf"><select id="sel"><option value="re">需補貨（補貨欄有勾）</option><option value="h">所有愛心 ♥</option><option value="st">有存貨 ✓</option><option value="any">所有已標記</option></select><select id="lbf"></select><button id="cp">複製</button></div>
 <div class="row"><input id="q" type="search" placeholder="輸入色號或英文名稱" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button id="kb" type="button">123</button></div>
 <div class="hint" id="hint">色號可輸入前幾碼；名稱可輸入部分英文字（如 sienna、blue）。右側按鈕可切換數字／文字鍵盤。色塊為近似色，僅供參考。</div>
 <select id="bf" class="wide"></select>
@@ -109,12 +112,12 @@ html,body,button,input,select,label,a,#cmp,#pk,#md{touch-action:manipulation;-we
 <div id="dv"><button id="ex">匯出備份檔</button><button id="exc">複製備份文字</button><button id="imf">從檔案匯入</button><input id="file" type="file" accept=".json,application/json" hidden><button id="clr" class="red">清除所有標記</button><div class="gh">重複色票管理</div><select id="dsel" class="wide"><option value="name">同廠牌・同名稱</option><option value="num">同廠牌・同色號</option><option value="hex">同廠牌・同色碼</option></select>
 <button id="dfind">找出重複色票</button><button class="dd" style="display:none">完成</button><div id="dg"></div><button class="dd" style="display:none">完成</button><button id="dres">還原已刪除的內建色票</button><button id="dig">清除「略過」紀錄</button><button id="rl">重新載入最新版</button><div class="cnt" id="info"></div></div>
 <div id="out"></div>
-<div id="md"><div class="mb"><div class="gh" id="mt" style="margin-top:0"></div><div id="mp"></div><div id="mi"></div>
+<div id="md"><div class="mb"><div class="gh" id="mt" style="margin-top:0"></div><div id="mp"></div><div id="mi"></div><div id="mf"><div class="h">自訂色票資訊</div><input type="text" id="mfl" placeholder="系列"><input type="text" id="mfb" placeholder="廠牌"><input type="text" id="mfn" placeholder="色號"><input type="text" id="mfm" placeholder="名稱"></div>
 <div class="r"><input type="color" id="ec"><input type="text" id="eh" maxlength="7"></div>
 <button id="eu">上傳照片取色</button><input id="ef" type="file" accept="image/*" hidden><canvas id="ecv"></canvas>
 <label class="st"><input type="checkbox" id="esi">同時把取色處存成色票圖片</label>
 <button id="erm">移除色票圖片</button><button id="esv" class="pri">儲存</button><button id="ers">還原預設顏色</button><button id="ecl">取消</button></div></div>
-<div id="pk"><div class="ph"><button id="pcl">取消</button><div id="pcol"></div><span id="phx">#------</span><span style="font-size:11px;opacity:.6">v2.9</span><button id="pok" class="pri">使用此顏色</button></div>
+<div id="pk"><div class="ph"><button id="pcl">取消</button><div id="pcol"></div><span id="phx">#------</span><span style="font-size:11px;opacity:.6">v2.11</span><button id="pok" class="pri">使用此顏色</button></div>
 <div id="pv"><canvas id="pc"></canvas><div id="pe"><div class="ring"></div><div class="ln2"></div><div class="hd">⌖</div></div></div>
 <div class="pz"><button id="pm">－</button><input type="range" id="pr" min="0.8" max="16" step="0.1" value="1"><button id="pp">＋</button><button id="pt">拖曳：滴管</button></div></div>
 <div id="cmp"><div class="tb"><div id="cmsw"></div><div id="cmt"></div><div class="col"><button id="cmed">編輯</button><button id="cmx">關閉</button></div></div>
@@ -138,6 +141,16 @@ const DESC={
 '專家 S3':'溫莎牛頓專業透明水彩 Series 3，共 16 色。價格等級高於 S2。',
 '專家 S4':'溫莎牛頓專業透明水彩 Series 4，共 18 色，是專業透明水彩裡價格等級最高的一組。',
 'Cotman':'溫莎牛頓 Cotman 等級，是價位較平價的水彩系列，共 49 色，色名多數帶有 Hue（仿色）字樣。'};
+const CK=`下方色票圖是溫莎牛頓官方色卡，分成左右兩張，S1 到 S4 所有顏色都在同一份色卡上，要看某色屬於哪個系列，請看色號下面的代碼。例如「459 AA S3 I St」：459 是色號、AA 是耐久度、S3 是系列、I 是 ASTM 耐光等級、St 是染色性。
+<br><br><b>代碼說明（Key to Coding）</b>
+<br>‧耐久度：AA＝極耐久（Extremely Permanent）；A＝耐久（Permanent）；B＝中等耐久（Moderately Durable）。
+<br>‧S＝系列編號（Series Number），也就是價格等級。
+<br>‧St＝染色性強（Staining），顏料容易染進紙裡，較難洗掉或擦掉。
+<br>‧G＝顆粒沉澱（Granulation），顏料在紙上會出現顆粒狀的沉澱效果。
+<br>‧透明度符號：空心方塊＝透明（Transparent）；方塊中有斜線＝半透明（Semi-Transparent）；方塊一半填黑＝半不透明（Semi-Opaque）；實心黑方塊＝不透明（Opaque）。
+<br>‧ASTM 耐光等級：I＝耐光性極佳（Excellent lightfastness），適合藝術創作的永久性顏料；II＝耐光性很好（Very good lightfastness），也適合藝術創作。色號下面沒有 ASTM 等級的，請參考溫莎牛頓自己的耐久度（AA、A、B）。
+<br>‧規格：109 色有 5ml／14ml 管裝，24 色有 37ml 管裝；另有 108 色半塊（Half Pans）和 72 色全塊（Whole Pans）。`;
+['專家 S1','專家 S2','專家 S3','專家 S4'].forEach(k=>{DESC[k]+='<br><br>'+CK});
 const D={
 '專家 S1':P(`722||Winsor Lemon|#FFF231|;730||Winsor Yellow|#FEF201|;653||Transparent Yellow|#FFE603|;267||New Gamboge|#FED000|;731||Winsor Yellow Deep|#F79522|;319||Indian Yellow|#F9961F|;724||Winsor Orange|#F57221|;723||Winsor Orange (Red Shade)|#EE5226|;725||Winsor Red Deep|#A71E2E|;726||Winsor Red|#E12B2D|;004||Alizarin Crimson|#A4282B|;733||Winsor Violet (Dioxazine)|#2D0C55|;538||Prussian Blue|#12266E|;707||Winsor Blue (Green Shade)|#095296|;709||Winsor Blue (Red Shade)|#095195|;010||Antwerp Blue|#15356B|;719||Winsor Green (Blue Shade)|#2F473A|;721||Winsor Green (Yellow Shade)|#02934B|;637||Terre Verte|#449C59|;311||Hooker's Green|#079856|;503||Permanent Sap Green|#3A8E37|;447||Olive Green|#899240|;638||Terre Verte (Yellow Shade)|#7C6E45|;744||Yellow Ochre|#E59A36|;552||Raw Sienna|#D88A38|;422||Naples Yellow|#FDCC72|;425||Naples Yellow Deep|#FBB92E|;745||Yellow Ochre Light|#ECA23C|;059||Brown Ochre|#CC6439|;381||Magnesium Brown|#BF5C35|;074||Burnt Sienna|#BC3F33|;362||Light Red|#D54E20|;678||Venetian Red|#C14730|;317||Indian Red|#832B20|;056||Brown Madder|#B63C31|;554||Raw Umber|#4D3A29|;076||Burnt Umber|#5F3833|;676||Vandyke Brown|#140708|;609||Sepia|#4A3F34|;322||Indigo|#020D27|;465||Payne's Gray|#0D2E3D|;430||Neutral Tint|#312E2F|;331||Ivory Black|#262216|;337||Lamp Black|#242122|;386||Mars Black|#1C1717|;217||Davy's Gray|#A8AC88|;150||Chinese White|#FFFFFF|;644||Titanium White (Opaque White)|#FFFFFF|`),
 '專家 S2':P(`348||Lemon Yellow Deep|#FEE915|;285||Gold Ochre|#F78221|;603||Scarlet Lake|#EE2928|;470||Perylene Violet|#3E2024|;125||Caput Mortuum Violet|#863C3B|;537||Potter's Pink|#AF5269|;448||Opera Rose|#E3358E|;672||Ultramarine Violet|#664B9F|;263||French Ultramarine|#08519C|;667||Ultramarine (Green Shade)|#0459AA|;379||Manganese Blue Hue|#04A9DE|;526||Phthalo Turquoise|#036A7D|;294||Green Gold|#C3AC39|;460||Perylene Green|#1A1C1C|`),
@@ -162,7 +175,7 @@ const saveC=()=>{try{localStorage.setItem('wn_custom',JSON.stringify(C))}catch(e
 function build(){const MG={W206:'W006',W207:'W007',W307:'W107',W308:'W108'};for(const m of [S,O,H])Object.keys(m).forEach(k=>{if(k.startsWith('透明水彩 W系列|')){const n=k.split('|')[1];m['一般色|'+(MG[n]||n)]=m[k];delete m[k]}else if(k.startsWith('C系列|')||k.startsWith('Winton 油畫|'))delete m[k]});ALL=[];for(const k in D)for(const [n,name,hex,alt,ser] of D[k])ALL.push({n:String(n),name,hex,alt,ser,line:k,brand:BR[k]});
  C.forEach(c=>ALL.push({n:String(c.n),name:c.name,hex:c.hex,line:c.line,brand:c.brand||'自訂',img:c.img,custom:1}));
  ALL.forEach(c=>{c.k=c.line+'|'+c.n});{const KS=new Set(ALL.map(c=>c.k));for(const m of [S,O,H])Object.keys(m).forEach(k=>{if(!KS.has(k))delete m[k]})}ALL=ALL.filter(c=>!H[c.k]);ALL.forEach((c,i)=>{c.i=i;const o=O[c.k];if(o&&!c.custom){c.hex=o.hex||c.hex;c.img=o.img;c.edited=1}});ALL_ORDER=[...new Set(ALL.map(c=>c.line))];
- {const bf=document.getElementById('bf'),v=bf.value,bs=[...new Set(ALL.map(c=>c.brand))];bf.innerHTML='<option value="">全部廠牌</option>'+bs.map(x=>`<option>${x}</option>`).join('');bf.value=bs.includes(v)?v:'';fillSf();document.getElementById('bl').innerHTML=bs.map(x=>`<option value="${x}">`).join('')}
+ {const bf=document.getElementById('bf'),v=bf.value,bs=[...new Set(ALL.map(c=>c.brand))];bf.innerHTML='<option value="">全部廠牌</option>'+bs.map(x=>`<option>${x}</option>`).join('');bf.value=bs.includes(v)?v:'';const lb=document.getElementById('lbf'),lv=lb.value;lb.innerHTML='<option value="">全部廠牌</option>'+bs.map(x=>`<option>${x}</option>`).join('');lb.value=bs.includes(lv)?lv:'';fillSf();document.getElementById('bl').innerHTML=bs.map(x=>`<option value="${x}">`).join('')}
  document.getElementById('sl').innerHTML=ALL_ORDER.map(x=>`<option value="${x}">`).join('')}
 const norm=t=>t.toLowerCase().replace(/[^a-z0-9]/g,'');
 let S={};try{S=JSON.parse(localStorage.getItem('wn_state')||'{}')}catch(e){}
@@ -171,12 +184,14 @@ let q=document.getElementById('q');const out=document.getElementById('out');
 build();let view='q',showAll=false;
 const txt=h=>{const v=parseInt(h.slice(1),16),r=v>>16,g=v>>8&255,b=v&255;return (r*299+g*587+b*114)/1000>150?'#000':'#fff'};
 const st=c=>S[c.k]||{};
-function card(c){const o=st(c);return `<div class="card"><div class="sw" data-e="${c.i}" style="${swS(c.hex,c.img)};color:${c.img?'#fff;text-shadow:0 0 3px #000':txt(c.hex)}">${c.n}</div><div class="mid"><div class="nm">${c.name}${c.edited?' ✎':''}</div><div class="ln"><span class="bd">${c.brand}</span>${c.line} · ${c.n}${c.alt?' / '+c.alt.replace(/ /g,' / '):''}${c.ser?' · Series '+c.ser:''}</div></div><div class="act"><button class="hb ${o.h?'on':''}" data-h="${c.i}">${o.h?'♥':'♡'}</button><label class="st"><input type="checkbox" data-s="${c.i}" ${o.s?'checked':''}>存貨</label></div></div>`}
+function card(c){const o=st(c);return `<div class="card"><div class="sw" data-e="${c.i}" style="${swS(c.hex,c.img)};color:${c.img?'#fff;text-shadow:0 0 3px #000':txt(c.hex)}">${c.n}</div><div class="mid"><div class="nm">${c.name}${c.edited?' ✎':''}</div><div class="ln"><span class="bd">${c.brand}</span>${c.line} · ${c.n}${c.alt?' / '+c.alt.replace(/ /g,' / '):''}${c.ser?' · Series '+c.ser:''}</div></div><div class="act"><button class="hb ${o.h?'on':''}" data-h="${c.i}">${o.h?'♥':'♡'}</button><label class="st"><input type="checkbox" data-s="${c.i}" ${o.s?'checked':''}>存貨</label><label class="st"><input type="checkbox" data-r="${c.i}" ${o.r?'checked':''}>補貨</label></div></div>`}
 function listItems(){const m=document.getElementById('sel').value;
- return ALL.filter(c=>{const o=st(c);return m==='re'?o.h&&!o.s:m==='h'?o.h:m==='st'?o.s:m==='ns'?(o.h||o.s)&&!o.s:(o.h||o.s)}).sort((a,b)=>a.line.localeCompare(b.line)||a.n.localeCompare(b.n))}
+ const lb=document.getElementById('lbf').value;
+ return ALL.filter(c=>{if(lb&&c.brand!==lb)return false;const o=st(c);return m==='re'?o.r:m==='h'?o.h:m==='st'?o.s:(o.h||o.s||o.r)}).sort((a,b)=>a.line.localeCompare(b.line)||a.n.localeCompare(b.n))}
 const bfOk=c=>{const v=document.getElementById('bf').value,l=document.getElementById('sf').value;return (!v||c.brand===v)&&(!l||c.line===l)};
 const IMGS={'一般色':[['general-1',1602],['general-2',1586],['general-3',1212]],'沉澱分離色':[['granulating',974]],'螢光色':[['luminous',415]],'不透明偏光色':[['chromashine',772]],'透明偏光色':[['chromapearl',772]],'夜幕色':[['nightfall',195]],'珍珠銀色':[['pearlsilver',772]],'珍珠金色':[['pearlgold',772]],
-'專家 S1':[['wn-s1-1',839,800],['wn-s1-2',839,800],['wn-s1-3',839,800]],'專家 S2':[['wn-s2',839,800]],'專家 S3':[['wn-s3',839,800]],'專家 S4':[['wn-s4',839,800]],'Cotman':[['wn-cotman',1040]]};
+'專家 S1':[['wn-pro-1',2016,1551],['wn-pro-2',2016,1552]],'專家 S2':[['wn-pro-1',2016,1551],['wn-pro-2',2016,1552]],'專家 S3':[['wn-pro-1',2016,1551],['wn-pro-2',2016,1552]],'專家 S4':[['wn-pro-1',2016,1551],['wn-pro-2',2016,1552]],
+'Cotman':[['wn-cotman',1040]]};
 function imgErr(el){if(!el.dataset.t){el.dataset.t=1;el.src=el.src.replace('/img/','/');return}const n=el.getAttribute('data-n');const d=document.createElement('div');d.className='cap';d.style.color='#ff3b30';d.textContent='找不到圖片 '+n+'.jpg，請確認已上傳到 img 資料夾';el.replaceWith(d)}
 let imgOn=true;try{imgOn=localStorage.getItem('wn_img')!=='0'}catch(e){}
 const imgsH=l=>IMGS[l]?`<div class="ims">`+IMGS[l].map(([n,h,w])=>`<img class="zi" data-n="${n}" src="img/${n}.jpg" style="aspect-ratio:${w||1300}/${h}" onerror="imgErr(this)" alt="${l}色票圖">`).join('')+`<div class="cap">色票圖，點一下可放大</div></div>`:'';
@@ -196,8 +211,8 @@ function render(){
 }
 out.addEventListener('click',e=>{if(!e.target.closest('[data-clr]'))return;e.preventDefault();document.getElementById('bf').value='';fillSf();document.getElementById('sf').value='';render()});
 out.addEventListener('click',e=>{const h=e.target.closest('[data-h]');if(!h)return;const c=ALL[h.dataset.h];(S[c.k]=S[c.k]||{}).h=st(c).h?0:1;save();render()});
-out.addEventListener('change',e=>{const t=e.target.dataset.s;if(t===undefined)return;const c=ALL[t];(S[c.k]=S[c.k]||{}).s=e.target.checked?1:0;save();render()});
-function info(){const n=Object.values(S).filter(o=>o.h||o.s).length;document.getElementById('info').textContent='目前已標記 '+n+' 筆'+(Object.keys(H).length?'，已隱藏 '+Object.keys(H).length+' 筆內建色票':'');if(dshow)dupList()}
+out.addEventListener('change',e=>{const d=e.target.dataset;const k=d.s!==undefined?'s':d.r!==undefined?'r':null;if(!k)return;const c=ALL[d[k]];(S[c.k]=S[c.k]||{})[k]=e.target.checked?1:0;save();render()});
+function info(){const n=Object.values(S).filter(o=>o.h||o.s||o.r).length;document.getElementById('info').textContent='目前已標記 '+n+' 筆'+(Object.keys(H).length?'，已隱藏 '+Object.keys(H).length+' 筆內建色票':'');if(dshow)dupList()}
 function setView(v){view=v;['q','l','a','d'].forEach((x,i)=>document.getElementById('t'+(i+1)).classList.toggle('on',v===x));
  document.querySelector('.row').style.display=v==='q'?'flex':'none';document.getElementById('hint').style.display=v==='q'?'block':'none';
  document.getElementById('all').style.display=v==='q'?'block':'none';document.getElementById('imt').style.display=v==='q'?'block':'none';document.getElementById('bf').style.display=v==='q'?'block':'none';document.getElementById('sf').style.display=v==='q'?'block':'none';
@@ -213,7 +228,7 @@ document.getElementById('addb').onclick=()=>{const line=document.getElementById(
  if(!line||!n||!name){alert('請填寫系列、色號與名稱');return}
  if(ALL.some(c=>c.line===line&&c.n===n)){alert('此系列已有相同色號');return}
  C.push({line,n,name,hex:nc.value.toUpperCase(),brand:document.getElementById('nb').value.trim()||'自訂'});saveC();build();document.getElementById('nn').value='';document.getElementById('nm').value='';avList();alert('已加入：'+line+' '+n+' '+name)};
-function avList(){const l=document.getElementById('cl');l.innerHTML=C.length?C.map((c,i)=>`<div class="card"><div class="sw" data-e="${ALL.findIndex(a=>a.custom&&a.line===c.line&&a.n===String(c.n))}" style="${swS(c.hex,c.img)};color:${c.img?'#fff;text-shadow:0 0 3px #000':txt(c.hex)}">${c.n}</div><div class="mid"><div class="nm">${c.name}</div><div class="ln"><span class="bd">${c.brand||'自訂'}</span>${c.line} · ${c.n}</div></div><button class="del" data-d="${i}">刪除</button></div>`).join(''):'<div class="empty" style="margin-top:10px">尚無自訂色票</div>'}
+function avList(){const l=document.getElementById('cl');l.innerHTML=C.length?C.map((c,i)=>`<div class="card" data-e="${ALL.findIndex(a=>a.custom&&a.line===c.line&&a.n===String(c.n))}"><div class="sw" style="${swS(c.hex,c.img)};color:${c.img?'#fff;text-shadow:0 0 3px #000':txt(c.hex)}">${c.n}</div><div class="mid"><div class="nm">${c.name}</div><div class="ln"><span class="bd">${c.brand||'自訂'}</span>${c.line} · ${c.n}</div></div><button class="del" data-d="${i}">刪除</button></div>`).join(''):'<div class="empty" style="margin-top:10px">尚無自訂色票</div>'}
 document.getElementById('cl').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const c=C[b.dataset.d];if(!confirm('刪除 '+c.line+' '+c.n+' '+c.name+'？'))return;delete S[c.line+'|'+c.n];save();C.splice(b.dataset.d,1);saveC();build();avList()};
 document.getElementById('t3').onclick=()=>setView('a');document.getElementById('t4').onclick=()=>setView('d');
 document.getElementById('all').onclick=function(){showAll=!showAll;this.textContent=showAll?'返回查詢':'顯示全部色票';render()};
@@ -228,7 +243,7 @@ document.getElementById('imf').onclick=()=>document.getElementById('file').click
 document.getElementById('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>imp(r.result);r.readAsText(f);e.target.value=''};
 document.getElementById('clr').onclick=()=>{if(confirm('確定清除所有愛心與存貨標記？此動作無法復原。')){S={};save();info()}};
 document.getElementById('t1').onclick=()=>setView('q');document.getElementById('t2').onclick=()=>setView('l');
-document.getElementById('sel').onchange=render;document.getElementById('bf').onchange=()=>{fillSf();render()};document.getElementById('sf').onchange=render;
+document.getElementById('sel').onchange=render;document.getElementById('lbf').onchange=render;document.getElementById('bf').onchange=()=>{fillSf();render()};document.getElementById('sf').onchange=render;
 document.getElementById('cp').onclick=async()=>{const r=listItems();const t=document.getElementById('sel').selectedOptions[0].text+'\n'+r.map(c=>`${c.line} ${c.n} ${c.name}`).join('\n');
  try{await navigator.clipboard.writeText(t);alert('已複製 '+r.length+' 筆')}catch(e){prompt('請長按全選複製',t)}};
 const onIn=()=>{if(showAll){showAll=false;document.getElementById('all').textContent='顯示全部色票'}render()};q.addEventListener('input',onIn);
@@ -246,10 +261,10 @@ const md=document.getElementById('md'),mp=document.getElementById('mp'),ec=docum
 let eidx=null,pimg=null,thumb=null;
 const prev=()=>{mp.style.cssText=swS(ec.value,pimg)};
 function openEdit(i){eidx=i;const c=ALL[i];document.getElementById('mt').textContent=c.brand+' · '+c.line+' · '+c.n+' '+c.name;
- ec.value=c.hex.toLowerCase();eh.value=c.hex.toUpperCase();pimg=c.img||null;thumb=null;chk.checked=false;ecv.style.display='none';prev();document.getElementById('mi').innerHTML='';md.style.display='flex'}
+ ec.value=c.hex.toLowerCase();eh.value=c.hex.toUpperCase();pimg=c.img||null;thumb=null;chk.checked=false;ecv.style.display='none';prev();document.getElementById('mi').innerHTML='';{const mf=document.getElementById('mf');if(c.custom){mf.style.display='block';document.getElementById('mfl').value=c.line;document.getElementById('mfb').value=c.brand==='自訂'?'':c.brand;document.getElementById('mfn').value=c.n;document.getElementById('mfm').value=c.name}else mf.style.display='none'}md.style.display='flex'}
 const closeE=()=>{md.style.display='none';cmRefresh()};
 out.addEventListener('click',e=>{const x=e.target.closest('[data-e]');if(x)openCompare(+x.dataset.e)});
-document.getElementById('cl').addEventListener('click',e=>{const x=e.target.closest('[data-e]');if(x&&+x.dataset.e>=0)openCompare(+x.dataset.e)});
+document.getElementById('cl').addEventListener('click',e=>{if(e.target.closest('[data-d]'))return;const x=e.target.closest('[data-e]');if(x&&+x.dataset.e>=0)openCompare(+x.dataset.e)});
 ec.oninput=()=>{eh.value=ec.value.toUpperCase();prev()};
 eh.oninput=()=>{if(/^#[0-9a-f]{6}$/i.test(eh.value)){ec.value=eh.value.toLowerCase();prev()}};
 document.getElementById('eu').onclick=()=>document.getElementById('ef').click();
@@ -259,10 +274,15 @@ ecv.onclick=e=>{const r=ecv.getBoundingClientRect(),x=Math.floor((e.clientX-r.le
  ec.value='#'+[R,G,B].map(v=>Math.round(v/n).toString(16).padStart(2,'0')).join('');
  const z=Math.min(80,ecv.width,ecv.height),sx=Math.min(Math.max(0,x-z/2),ecv.width-z),sy=Math.min(Math.max(0,y-z/2),ecv.height-z),t=document.createElement('canvas');t.width=t.height=96;t.getContext('2d').drawImage(ecv,sx,sy,z,z,0,0,96,96);thumb=t.toDataURL('image/jpeg',.7);
  if(chk.checked)pimg=thumb;ec.oninput()};
-document.getElementById('erm').onclick=()=>{pimg=null;thumb=null;chk.checked=false;prev()};
+document.getElementById('erm').onclick=()=>{pimg=null;thumb=null;chk.checked=false;prev();const c=ALL[eidx];if(!c)return;
+ if(c.custom){const x=C.find(z=>z.line===c.line&&String(z.n)===c.n);if(x){delete x.img;saveC()}}else if(O[c.k]){delete O[c.k].img;saveO()}
+ build();render()};
 document.getElementById('ecl').onclick=closeE;
 document.getElementById('esv').onclick=()=>{const c=ALL[eidx],hex=ec.value.toUpperCase();if(chk.checked&&thumb)pimg=thumb;
- if(c.custom){const x=C.find(z=>z.line===c.line&&String(z.n)===c.n);if(x){x.hex=hex;if(pimg)x.img=pimg;else delete x.img;saveC()}}
+ if(c.custom){const nl=document.getElementById('mfl').value.trim(),nb=document.getElementById('mfb').value.trim()||'自訂',nn=document.getElementById('mfn').value.trim(),nm=document.getElementById('mfm').value.trim();
+  if(!nl||!nn||!nm){alert('系列、色號與名稱不能空白');return}
+  if(ALL.some(a=>a!==c&&a.line===nl&&a.n===nn)){alert('此系列已有相同色號');return}
+  const x=C.find(z=>z.line===c.line&&String(z.n)===c.n);if(x){const ok=c.k;x.hex=hex;x.line=nl;x.n=nn;x.name=nm;x.brand=nb;if(pimg)x.img=pimg;else delete x.img;saveC();const nk=nl+'|'+nn;if(ok!==nk&&S[ok]){S[nk]=S[ok];delete S[ok];save()}}}
  else{O[c.k]={hex};if(pimg)O[c.k].img=pimg;saveO()}
  build();render();closeE()};
 document.getElementById('ers').onclick=()=>{const c=ALL[eidx];if(c.custom){alert('自訂色票沒有預設值，請直接修改顏色');return}
@@ -276,7 +296,7 @@ function dupList(){const cr=document.getElementById('dsel').value,m={};
  DG=Object.values(m).filter(g=>g.length>1&&!IG[gk(g)]);const g=document.getElementById('dg');
  if(!DG.length){g.innerHTML='<div class="empty" style="margin:12px 0">沒有找到重複的色票</div>';return}
  document.querySelectorAll('.dd').forEach(b=>b.style.display='block');g.innerHTML=`<div class="cnt">共 ${DG.length} 組。不同系列的同名色票可能是不同產品，請自行判斷。</div>`+DG.map((grp,gi)=>{const kp=(grp.find(c=>st(c).h||st(c).s)||grp[0]).i;
-  return `<div class="dg">`+grp.map(c=>{const o=st(c);return `<div class="dm"><input type="radio" name="g${gi}" value="${c.i}" ${c.i===kp?'checked':''}><div class="sw" style="${swS(c.hex,c.img)};color:${c.img?'#fff;text-shadow:0 0 3px #000':txt(c.hex)}">${c.n}</div><div class="t"><b>${c.name}</b>${c.brand} · ${c.line}<br>${c.hex.toUpperCase()}${o.h?' ♥':''}${o.s?' ✓':''}</div><button data-x="${c.i}">刪除</button></div>`}).join('')+`<button data-m="${gi}">合併為選取的一個</button><button data-i="${gi}">不是重複，略過這組</button></div>`}).join('')}
+  return `<div class="dg">`+grp.map(c=>{const o=st(c);return `<div class="dm"><input type="radio" name="g${gi}" value="${c.i}" ${c.i===kp?'checked':''}><div class="sw" style="${swS(c.hex,c.img)};color:${c.img?'#fff;text-shadow:0 0 3px #000':txt(c.hex)}">${c.n}</div><div class="t"><b>${c.name}</b>${c.brand} · ${c.line}<br>${c.hex.toUpperCase()}${o.h?' ♥':''}${o.s?' ✓':''}${o.r?' 補':''}</div><button data-x="${c.i}">刪除</button></div>`}).join('')+`<button data-m="${gi}">合併為選取的一個</button><button data-i="${gi}">不是重複，略過這組</button></div>`}).join('')}
 function rmItem(c){if(c.custom){const j=C.findIndex(z=>z.line===c.line&&String(z.n)===c.n);if(j>=0)C.splice(j,1);saveC()}else{H[c.k]=1;saveH()}delete S[c.k];delete O[c.k];save();saveO()}
 document.getElementById('dfind').onclick=()=>{dshow=true;dupList()};
 document.getElementById('dsel').onchange=()=>{dshow=true;dupList()};
@@ -285,7 +305,7 @@ document.getElementById('dg').onclick=e=>{const x=e.target.closest('[data-x]'),m
  if(x){const c=ALL[x.dataset.x];if(!confirm('刪除 '+c.brand+' '+c.line+' '+c.n+' '+c.name+'？'))return;rmItem(c);build();info();return}
  if(m){const grp=DG[m.dataset.m],r=document.querySelector(`input[name="g${m.dataset.m}"]:checked`);if(!r)return;const keep=ALL[r.value],others=grp.filter(c=>c!==keep);
   if(!confirm('保留 '+keep.line+' '+keep.n+' '+keep.name+'，並刪除其他 '+others.length+' 筆？愛心與存貨標記會合併到保留的色票。'))return;
-  const k=S[keep.k]=S[keep.k]||{};others.forEach(c=>{const o=st(c);if(o.h)k.h=1;if(o.s)k.s=1});others.forEach(rmItem);save();build();info()}};
+  const k=S[keep.k]=S[keep.k]||{};others.forEach(c=>{const o=st(c);if(o.h)k.h=1;if(o.s)k.s=1;if(o.r)k.r=1});others.forEach(rmItem);save();build();info()}};
 document.getElementById('dres').onclick=()=>{if(!Object.keys(H).length){alert('沒有已刪除的內建色票');return}
  if(!confirm('還原所有已刪除的內建色票？'))return;H={};saveH();build();info()};
 
