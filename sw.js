@@ -1,4 +1,4 @@
-const V='water-colors-v2.18';
+const V='water-colors-v2.19';
 const CORE=['./','index.html','manifest.json','icon.png','icon-192.png','icon-512.png'];
 const IMGS=['general-1','general-2','general-3','granulating','luminous','chromashine','chromapearl','nightfall','pearlsilver','pearlgold','wn-pro-1','wn-pro-2','wn-cotman'].map(n=>'img/'+n+'.jpg');
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(async c=>{await c.addAll(CORE).catch(()=>{});await Promise.allSettled(IMGS.map(u=>c.add(u)))}))});
