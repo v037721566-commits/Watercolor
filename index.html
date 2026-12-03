@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.json">
-<title>水彩色票 v2.8</title>
+<title>水彩色票 v2.9</title>
 <style>
 :root{--bg:#f4f3ef;--card:#fff;--tx:#1c1c1e;--sub:#6e6e73;--bd:#e0ded8}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--card:#1e1e20;--tx:#f2f2f2;--sub:#9a9aa0;--bd:#333}}
@@ -86,8 +86,9 @@ select.wide{appearance:none;-webkit-appearance:none;text-align:center}
 #cmp .bt{display:flex;align-items:center;gap:8px;padding:8px 12px calc(env(safe-area-inset-bottom) + 8px);background:#1c1c1e}
 #cmtabs{display:flex;gap:6px}#cmtabs button.on{background:#0a84ff;border-color:#0a84ff}
 #cmp input[type=range]{flex:1;width:auto;padding:0;border:0;background:none;font-size:16px;min-width:60px}
+html,body,button,input,select,label,a,#cmp,#pk,#md{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 </style></head><body>
-<h1>水彩色票<small>v2.8</small></h1>
+<h1>水彩色票<small>v2.9</small></h1>
 <div class="tabs"><button id="t1" class="on">查詢</button><button id="t2">清單</button><button id="t3">新增</button><button id="t4">資料</button></div>
 <div id="lf"><select id="sel"><option value="re">需補貨（♥ 且沒存貨）</option><option value="h">所有愛心 ♥</option><option value="st">有存貨 ✓</option><option value="ns">沒存貨</option><option value="any">所有已標記</option></select><button id="cp">複製</button></div>
 <div class="row"><input id="q" type="search" placeholder="輸入色號或英文名稱" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button id="kb" type="button">123</button></div>
@@ -113,7 +114,7 @@ select.wide{appearance:none;-webkit-appearance:none;text-align:center}
 <button id="eu">上傳照片取色</button><input id="ef" type="file" accept="image/*" hidden><canvas id="ecv"></canvas>
 <label class="st"><input type="checkbox" id="esi">同時把取色處存成色票圖片</label>
 <button id="erm">移除色票圖片</button><button id="esv" class="pri">儲存</button><button id="ers">還原預設顏色</button><button id="ecl">取消</button></div></div>
-<div id="pk"><div class="ph"><button id="pcl">取消</button><div id="pcol"></div><span id="phx">#------</span><span style="font-size:11px;opacity:.6">v2.8</span><button id="pok" class="pri">使用此顏色</button></div>
+<div id="pk"><div class="ph"><button id="pcl">取消</button><div id="pcol"></div><span id="phx">#------</span><span style="font-size:11px;opacity:.6">v2.9</span><button id="pok" class="pri">使用此顏色</button></div>
 <div id="pv"><canvas id="pc"></canvas><div id="pe"><div class="ring"></div><div class="ln2"></div><div class="hd">⌖</div></div></div>
 <div class="pz"><button id="pm">－</button><input type="range" id="pr" min="0.8" max="16" step="0.1" value="1"><button id="pp">＋</button><button id="pt">拖曳：滴管</button></div></div>
 <div id="cmp"><div class="tb"><div id="cmsw"></div><div id="cmt"></div><div class="col"><button id="cmed">編輯</button><button id="cmx">關閉</button></div></div>
@@ -353,5 +354,6 @@ cmr.oninput=()=>{const r=cmv.getBoundingClientRect();czoom(r.width/2,r.height/2,
 document.getElementById('cmp2').onclick=()=>{const r=cmv.getBoundingClientRect();czoom(r.width/2,r.height/2,cs*1.4)};
 document.getElementById('cmm').onclick=()=>{const r=cmv.getBoundingClientRect();czoom(r.width/2,r.height/2,cs/1.4)};
 document.getElementById('dig').onclick=()=>{if(!Object.keys(IG).length){alert('沒有略過紀錄');return}IG={};saveI();if(dshow)dupList()};
+document.addEventListener('gesturestart',e=>{if(cmp.style.display==='flex'||pk.style.display==='flex')e.preventDefault()},{passive:false});
 </script>
 </body></html>
