@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.json">
-<title>水彩色票 v2.6</title>
+<title>水彩色票 v2.7</title>
 <style>
 :root{--bg:#f4f3ef;--card:#fff;--tx:#1c1c1e;--sub:#6e6e73;--bd:#e0ded8}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--card:#1e1e20;--tx:#f2f2f2;--sub:#9a9aa0;--bd:#333}}
@@ -75,8 +75,19 @@ select.wide{appearance:none;-webkit-appearance:none;text-align:center}
 #iv{display:none;position:fixed;inset:0;background:#000;z-index:30;flex-direction:column}
 #ivx{align-self:flex-end;margin:calc(env(safe-area-inset-top) + 8px) 12px 8px;font-size:18px;font-weight:600;padding:8px 14px;border:1px solid #666;border-radius:10px;background:#2a2a2c;color:#fff}
 #ivs{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;background:#fff}#ivs img{display:block;width:100%;height:auto}#ivs.big img{width:250%;max-width:none}
+#cmp{display:none;position:fixed;inset:0;background:#111;z-index:8;flex-direction:column;color:#fff;font-family:-apple-system,"PingFang TC",sans-serif;-webkit-user-select:none;user-select:none}
+#cmp .tb{display:flex;gap:10px;align-items:center;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;background:#1c1c1e}
+#cmsw{width:84px;height:64px;border-radius:10px;border:2px solid #fff;flex:none;display:flex;align-items:flex-end;justify-content:center;font-weight:700;font-size:16px;padding-bottom:3px}
+#cmt{flex:1;min-width:0;font-size:12px;line-height:1.4;color:#bbb}#cmt b{display:block;font-size:16px;color:#fff}
+#cmp button{font-size:15px;font-weight:600;padding:8px 12px;border:1px solid #666;border-radius:10px;background:#2a2a2c;color:#fff}
+#cmp .tb .col{display:flex;flex-direction:column;gap:6px}
+#cmv{flex:1;position:relative;overflow:hidden;touch-action:none;background:#222}
+#cmi{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;pointer-events:none;-webkit-user-drag:none}
+#cmp .bt{display:flex;align-items:center;gap:8px;padding:8px 12px calc(env(safe-area-inset-bottom) + 8px);background:#1c1c1e}
+#cmtabs{display:flex;gap:6px}#cmtabs button.on{background:#0a84ff;border-color:#0a84ff}
+#cmp input[type=range]{flex:1;width:auto;padding:0;border:0;background:none;font-size:16px;min-width:60px}
 </style></head><body>
-<h1>水彩色票<small>v2.6</small></h1>
+<h1>水彩色票<small>v2.7</small></h1>
 <div class="tabs"><button id="t1" class="on">查詢</button><button id="t2">清單</button><button id="t3">新增</button><button id="t4">資料</button></div>
 <div id="lf"><select id="sel"><option value="re">需補貨（♥ 且沒存貨）</option><option value="h">所有愛心 ♥</option><option value="st">有存貨 ✓</option><option value="ns">沒存貨</option><option value="any">所有已標記</option></select><button id="cp">複製</button></div>
 <div class="row"><input id="q" type="search" placeholder="輸入色號或英文名稱" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button id="kb" type="button">123</button></div>
@@ -102,9 +113,12 @@ select.wide{appearance:none;-webkit-appearance:none;text-align:center}
 <button id="eu">上傳照片取色</button><input id="ef" type="file" accept="image/*" hidden><canvas id="ecv"></canvas>
 <label class="st"><input type="checkbox" id="esi">同時把取色處存成色票圖片</label>
 <button id="erm">移除色票圖片</button><button id="esv" class="pri">儲存</button><button id="ers">還原預設顏色</button><button id="ecl">取消</button></div></div>
-<div id="pk"><div class="ph"><button id="pcl">取消</button><div id="pcol"></div><span id="phx">#------</span><span style="font-size:11px;opacity:.6">v2.6</span><button id="pok" class="pri">使用此顏色</button></div>
+<div id="pk"><div class="ph"><button id="pcl">取消</button><div id="pcol"></div><span id="phx">#------</span><span style="font-size:11px;opacity:.6">v2.7</span><button id="pok" class="pri">使用此顏色</button></div>
 <div id="pv"><canvas id="pc"></canvas><div id="pe"><div class="ring"></div><div class="ln2"></div><div class="hd">⌖</div></div></div>
 <div class="pz"><button id="pm">－</button><input type="range" id="pr" min="0.8" max="16" step="0.1" value="1"><button id="pp">＋</button><button id="pt">拖曳：滴管</button></div></div>
+<div id="cmp"><div class="tb"><div id="cmsw"></div><div id="cmt"></div><div class="col"><button id="cmed">編輯</button><button id="cmx">關閉</button></div></div>
+<div id="cmv"><img id="cmi" alt=""></div>
+<div class="bt"><div id="cmtabs"></div><button id="cmm">－</button><input type="range" id="cmr" min="0.8" max="6" step="0.05" value="1"><button id="cmp2">＋</button></div></div>
 <div id="iv"><button id="ivx">✕ 關閉</button><div id="ivs"><img id="ivi" alt=""></div></div>
 <script>
 const P=s=>s.split(';').map(x=>{const a=x.split('|');return [a[0],a[2],a[3],a[1]||undefined,a[4]]});
@@ -231,10 +245,10 @@ const md=document.getElementById('md'),mp=document.getElementById('mp'),ec=docum
 let eidx=null,pimg=null,thumb=null;
 const prev=()=>{mp.style.cssText=swS(ec.value,pimg)};
 function openEdit(i){eidx=i;const c=ALL[i];document.getElementById('mt').textContent=c.brand+' · '+c.line+' · '+c.n+' '+c.name;
- ec.value=c.hex.toLowerCase();eh.value=c.hex.toUpperCase();pimg=c.img||null;thumb=null;chk.checked=false;ecv.style.display='none';prev();document.getElementById('mi').innerHTML=imgsH(c.line);md.style.display='flex'}
-const closeE=()=>{md.style.display='none'};
-out.addEventListener('click',e=>{const x=e.target.closest('[data-e]');if(x)openEdit(+x.dataset.e)});
-document.getElementById('cl').addEventListener('click',e=>{const x=e.target.closest('[data-e]');if(x&&+x.dataset.e>=0)openEdit(+x.dataset.e)});
+ ec.value=c.hex.toLowerCase();eh.value=c.hex.toUpperCase();pimg=c.img||null;thumb=null;chk.checked=false;ecv.style.display='none';prev();document.getElementById('mi').innerHTML='';md.style.display='flex'}
+const closeE=()=>{md.style.display='none';cmRefresh()};
+out.addEventListener('click',e=>{const x=e.target.closest('[data-e]');if(x)openCompare(+x.dataset.e)});
+document.getElementById('cl').addEventListener('click',e=>{const x=e.target.closest('[data-e]');if(x&&+x.dataset.e>=0)openCompare(+x.dataset.e)});
 ec.oninput=()=>{eh.value=ec.value.toUpperCase();prev()};
 eh.oninput=()=>{if(/^#[0-9a-f]{6}$/i.test(eh.value)){ec.value=eh.value.toLowerCase();prev()}};
 document.getElementById('eu').onclick=()=>document.getElementById('ef').click();
@@ -312,5 +326,29 @@ document.addEventListener('click',e=>{const i=e.target.closest('img.zi');if(!i)r
 ivi.onclick=()=>ivs.classList.toggle('big');document.getElementById('ivx').onclick=()=>{iv.style.display='none'};
 function updImt(){document.getElementById('imt').textContent='說明圖片：'+(imgOn?'開':'關')}
 document.getElementById('imt').onclick=()=>{imgOn=!imgOn;try{localStorage.setItem('wn_img',imgOn?'1':'0')}catch(e){}updImt();render()};updImt();
+
+const cmp=document.getElementById('cmp'),cmv=document.getElementById('cmv'),cmi=document.getElementById('cmi'),cmr=document.getElementById('cmr');
+let cidx=null,ck=0,cs=1,cs0=1,ctx=0,cty=0,cptrs=new Map(),clast={x:0,y:0},cld=1,clc={x:0,y:0};
+function cmRefresh(){if(cmp.style.display!=='flex'||cidx==null)return;const c=ALL[cidx];if(!c)return;const sw=document.getElementById('cmsw');sw.style.cssText=`background:${c.hex};color:${txt(c.hex)}`;sw.textContent=c.n;
+ document.getElementById('cmt').innerHTML=`<b>${c.name}</b>${c.brand} · ${c.line}${c.alt?' / '+c.alt.replace(/ /g,' / '):''}<br>${c.hex.toUpperCase()}`}
+function capply(){cmi.style.transform=`translate(${ctx}px,${cty}px) scale(${cs})`;cmr.value=cs/cs0}
+function cfit(){const r=cmv.getBoundingClientRect();cs0=r.width/cmi.naturalWidth;cs=cs0;ctx=0;cty=0;capply()}
+function czoom(cx,cy,ns){ns=Math.min(cs0*6,Math.max(cs0*.8,ns));ctx=cx-(cx-ctx)*ns/cs;cty=cy-(cy-cty)*ns/cs;cs=ns;capply()}
+function cload(k){const c=ALL[cidx],list=IMGS[c.line];ck=k;cmi.dataset.t='';cmi.onload=cfit;cmi.onerror=()=>{if(!cmi.dataset.t){cmi.dataset.t=1;cmi.src=cmi.src.replace('/img/','/')}};cmi.src='img/'+list[k][0]+'.jpg';
+ document.getElementById('cmtabs').innerHTML=list.length>1?list.map((_,i)=>`<button data-k="${i}" class="${i===k?'on':''}">圖${i+1}</button>`).join(''):''}
+function openCompare(i){const c=ALL[i];if(!c)return;if(!IMGS[c.line]){openEdit(i);return}cidx=i;cmp.style.display='flex';cmRefresh();cload(0)}
+document.getElementById('cmtabs').onclick=e=>{const b=e.target.closest('[data-k]');if(b)cload(+b.dataset.k)};
+document.getElementById('cmx').onclick=()=>{cmp.style.display='none'};
+document.getElementById('cmed').onclick=()=>openEdit(cidx);
+const cpos=e=>{const r=cmv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+cmv.onpointerdown=e=>{cmv.setPointerCapture(e.pointerId);const p=cpos(e);cptrs.set(e.pointerId,p);if(cptrs.size===2){const [a,b]=[...cptrs.values()];cld=Math.hypot(a.x-b.x,a.y-b.y)||1;clc={x:(a.x+b.x)/2,y:(a.y+b.y)/2}}clast=p};
+cmv.onpointermove=e=>{if(!cptrs.has(e.pointerId))return;const p=cpos(e);cptrs.set(e.pointerId,p);
+ if(cptrs.size===2){const [a,b]=[...cptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y)||1,c={x:(a.x+b.x)/2,y:(a.y+b.y)/2};ctx+=c.x-clc.x;cty+=c.y-clc.y;czoom(c.x,c.y,cs*d/cld);cld=d;clc=c}
+ else if(cptrs.size===1){ctx+=p.x-clast.x;cty+=p.y-clast.y;capply()}
+ clast=p};
+cmv.onpointerup=cmv.onpointercancel=e=>{cptrs.delete(e.pointerId)};
+cmr.oninput=()=>{const r=cmv.getBoundingClientRect();czoom(r.width/2,r.height/2,cs0*cmr.value)};
+document.getElementById('cmp2').onclick=()=>{const r=cmv.getBoundingClientRect();czoom(r.width/2,r.height/2,cs*1.4)};
+document.getElementById('cmm').onclick=()=>{const r=cmv.getBoundingClientRect();czoom(r.width/2,r.height/2,cs/1.4)};
 </script>
 </body></html>
