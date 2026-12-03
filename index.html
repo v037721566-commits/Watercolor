@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.json">
-<title>水彩色票 v2.7</title>
+<title>水彩色票 v2.8</title>
 <style>
 :root{--bg:#f4f3ef;--card:#fff;--tx:#1c1c1e;--sub:#6e6e73;--bd:#e0ded8}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--card:#1e1e20;--tx:#f2f2f2;--sub:#9a9aa0;--bd:#333}}
@@ -87,7 +87,7 @@ select.wide{appearance:none;-webkit-appearance:none;text-align:center}
 #cmtabs{display:flex;gap:6px}#cmtabs button.on{background:#0a84ff;border-color:#0a84ff}
 #cmp input[type=range]{flex:1;width:auto;padding:0;border:0;background:none;font-size:16px;min-width:60px}
 </style></head><body>
-<h1>水彩色票<small>v2.7</small></h1>
+<h1>水彩色票<small>v2.8</small></h1>
 <div class="tabs"><button id="t1" class="on">查詢</button><button id="t2">清單</button><button id="t3">新增</button><button id="t4">資料</button></div>
 <div id="lf"><select id="sel"><option value="re">需補貨（♥ 且沒存貨）</option><option value="h">所有愛心 ♥</option><option value="st">有存貨 ✓</option><option value="ns">沒存貨</option><option value="any">所有已標記</option></select><button id="cp">複製</button></div>
 <div class="row"><input id="q" type="search" placeholder="輸入色號或英文名稱" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button id="kb" type="button">123</button></div>
@@ -106,14 +106,14 @@ select.wide{appearance:none;-webkit-appearance:none;text-align:center}
 <button id="addb" class="pri">加入資料庫</button>
 <div class="gh">已新增的色票</div><div id="cl"></div></div>
 <div id="dv"><button id="ex">匯出備份檔</button><button id="exc">複製備份文字</button><button id="imf">從檔案匯入</button><input id="file" type="file" accept=".json,application/json" hidden><button id="clr" class="red">清除所有標記</button><div class="gh">重複色票管理</div><select id="dsel" class="wide"><option value="name">同廠牌・同名稱</option><option value="num">同廠牌・同色號</option><option value="hex">同廠牌・同色碼</option></select>
-<button id="dfind">找出重複色票</button><button class="dd" style="display:none">完成</button><div id="dg"></div><button class="dd" style="display:none">完成</button><button id="dres">還原已刪除的內建色票</button><button id="rl">重新載入最新版</button><div class="cnt" id="info"></div></div>
+<button id="dfind">找出重複色票</button><button class="dd" style="display:none">完成</button><div id="dg"></div><button class="dd" style="display:none">完成</button><button id="dres">還原已刪除的內建色票</button><button id="dig">清除「略過」紀錄</button><button id="rl">重新載入最新版</button><div class="cnt" id="info"></div></div>
 <div id="out"></div>
 <div id="md"><div class="mb"><div class="gh" id="mt" style="margin-top:0"></div><div id="mp"></div><div id="mi"></div>
 <div class="r"><input type="color" id="ec"><input type="text" id="eh" maxlength="7"></div>
 <button id="eu">上傳照片取色</button><input id="ef" type="file" accept="image/*" hidden><canvas id="ecv"></canvas>
 <label class="st"><input type="checkbox" id="esi">同時把取色處存成色票圖片</label>
 <button id="erm">移除色票圖片</button><button id="esv" class="pri">儲存</button><button id="ers">還原預設顏色</button><button id="ecl">取消</button></div></div>
-<div id="pk"><div class="ph"><button id="pcl">取消</button><div id="pcol"></div><span id="phx">#------</span><span style="font-size:11px;opacity:.6">v2.7</span><button id="pok" class="pri">使用此顏色</button></div>
+<div id="pk"><div class="ph"><button id="pcl">取消</button><div id="pcol"></div><span id="phx">#------</span><span style="font-size:11px;opacity:.6">v2.8</span><button id="pok" class="pri">使用此顏色</button></div>
 <div id="pv"><canvas id="pc"></canvas><div id="pe"><div class="ring"></div><div class="ln2"></div><div class="hd">⌖</div></div></div>
 <div class="pz"><button id="pm">－</button><input type="range" id="pr" min="0.8" max="16" step="0.1" value="1"><button id="pp">＋</button><button id="pt">拖曳：滴管</button></div></div>
 <div id="cmp"><div class="tb"><div id="cmsw"></div><div id="cmt"></div><div class="col"><button id="cmed">編輯</button><button id="cmx">關閉</button></div></div>
@@ -216,9 +216,9 @@ function avList(){const l=document.getElementById('cl');l.innerHTML=C.length?C.m
 document.getElementById('cl').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const c=C[b.dataset.d];if(!confirm('刪除 '+c.line+' '+c.n+' '+c.name+'？'))return;delete S[c.line+'|'+c.n];save();C.splice(b.dataset.d,1);saveC();build();avList()};
 document.getElementById('t3').onclick=()=>setView('a');document.getElementById('t4').onclick=()=>setView('d');
 document.getElementById('all').onclick=function(){showAll=!showAll;this.textContent=showAll?'返回查詢':'顯示全部色票';render()};
-const bk=()=>JSON.stringify({app:'wn-colors',ver:'1.9',data:S,custom:C,over:O,hide:H});
+const bk=()=>JSON.stringify({app:'wn-colors',ver:'1.9',data:S,custom:C,over:O,hide:H,ign:IG});
 function imp(t){try{const o=JSON.parse(t),d=o.data||o;if(typeof d!=='object'||Array.isArray(d))throw 0;
- if(!confirm('匯入會覆蓋目前所有標記與自訂色票，確定嗎？'))return;S=d;if(Array.isArray(o.custom)){C=o.custom;saveC()}if(o.over&&typeof o.over==='object'){O=o.over;saveO()}if(o.hide&&typeof o.hide==='object'){H=o.hide;saveH()}save();build();info();alert('匯入完成')}catch(e){alert('格式不正確，無法匯入')}}
+ if(!confirm('匯入會覆蓋目前所有標記與自訂色票，確定嗎？'))return;S=d;if(Array.isArray(o.custom)){C=o.custom;saveC()}if(o.over&&typeof o.over==='object'){O=o.over;saveO()}if(o.hide&&typeof o.hide==='object'){H=o.hide;saveH()}if(o.ign&&typeof o.ign==='object'){IG=o.ign;saveI()}save();build();info();alert('匯入完成')}catch(e){alert('格式不正確，無法匯入')}}
 document.getElementById('ex').onclick=async()=>{const t=bk(),f=new File([t],'wn-colors-backup.json',{type:'application/json'});
  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return}
  const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)};
@@ -267,18 +267,20 @@ document.getElementById('esv').onclick=()=>{const c=ALL[eidx],hex=ec.value.toUpp
 document.getElementById('ers').onclick=()=>{const c=ALL[eidx];if(c.custom){alert('自訂色票沒有預設值，請直接修改顏色');return}
  if(!confirm('還原成預設顏色並移除色票圖片？'))return;delete O[c.k];saveO();build();render();closeE()};
 
-let dshow=false,DG=[];
+let dshow=false,DG=[],IG={};try{IG=JSON.parse(localStorage.getItem('wn_ign')||'{}')}catch(e){}
+const saveI=()=>{try{localStorage.setItem('wn_ign',JSON.stringify(IG))}catch(e){}};const gk=g=>g.map(c=>c.k).sort().join('+');
 const dn=c=>c.name.toLowerCase().replace(/[\s'’.\-()（）]/g,'');
 function dupList(){const cr=document.getElementById('dsel').value,m={};
  ALL.forEach(c=>{const v=cr==='name'?dn(c):cr==='num'?c.n.toLowerCase():c.hex.toLowerCase();if(!v)return;(m[c.brand+'|'+v]=m[c.brand+'|'+v]||[]).push(c)});
- DG=Object.values(m).filter(g=>g.length>1);const g=document.getElementById('dg');
+ DG=Object.values(m).filter(g=>g.length>1&&!IG[gk(g)]);const g=document.getElementById('dg');
  if(!DG.length){g.innerHTML='<div class="empty" style="margin:12px 0">沒有找到重複的色票</div>';return}
  document.querySelectorAll('.dd').forEach(b=>b.style.display='block');g.innerHTML=`<div class="cnt">共 ${DG.length} 組。不同系列的同名色票可能是不同產品，請自行判斷。</div>`+DG.map((grp,gi)=>{const kp=(grp.find(c=>st(c).h||st(c).s)||grp[0]).i;
-  return `<div class="dg">`+grp.map(c=>{const o=st(c);return `<div class="dm"><input type="radio" name="g${gi}" value="${c.i}" ${c.i===kp?'checked':''}><div class="sw" style="${swS(c.hex,c.img)};color:${c.img?'#fff;text-shadow:0 0 3px #000':txt(c.hex)}">${c.n}</div><div class="t"><b>${c.name}</b>${c.brand} · ${c.line}${o.h?' ♥':''}${o.s?' ✓':''}</div><button data-x="${c.i}">刪除</button></div>`}).join('')+`<button data-m="${gi}">合併為選取的一個</button></div>`}).join('')}
+  return `<div class="dg">`+grp.map(c=>{const o=st(c);return `<div class="dm"><input type="radio" name="g${gi}" value="${c.i}" ${c.i===kp?'checked':''}><div class="sw" style="${swS(c.hex,c.img)};color:${c.img?'#fff;text-shadow:0 0 3px #000':txt(c.hex)}">${c.n}</div><div class="t"><b>${c.name}</b>${c.brand} · ${c.line}<br>${c.hex.toUpperCase()}${o.h?' ♥':''}${o.s?' ✓':''}</div><button data-x="${c.i}">刪除</button></div>`}).join('')+`<button data-m="${gi}">合併為選取的一個</button><button data-i="${gi}">不是重複，略過這組</button></div>`}).join('')}
 function rmItem(c){if(c.custom){const j=C.findIndex(z=>z.line===c.line&&String(z.n)===c.n);if(j>=0)C.splice(j,1);saveC()}else{H[c.k]=1;saveH()}delete S[c.k];delete O[c.k];save();saveO()}
 document.getElementById('dfind').onclick=()=>{dshow=true;dupList()};
 document.getElementById('dsel').onchange=()=>{dshow=true;dupList()};
-document.getElementById('dg').onclick=e=>{const x=e.target.closest('[data-x]'),m=e.target.closest('[data-m]');
+document.getElementById('dg').onclick=e=>{const x=e.target.closest('[data-x]'),m=e.target.closest('[data-m]'),ig=e.target.closest('[data-i]');
+ if(ig){IG[gk(DG[ig.dataset.i])]=1;saveI();dupList();return}
  if(x){const c=ALL[x.dataset.x];if(!confirm('刪除 '+c.brand+' '+c.line+' '+c.n+' '+c.name+'？'))return;rmItem(c);build();info();return}
  if(m){const grp=DG[m.dataset.m],r=document.querySelector(`input[name="g${m.dataset.m}"]:checked`);if(!r)return;const keep=ALL[r.value],others=grp.filter(c=>c!==keep);
   if(!confirm('保留 '+keep.line+' '+keep.n+' '+keep.name+'，並刪除其他 '+others.length+' 筆？愛心與存貨標記會合併到保留的色票。'))return;
@@ -350,5 +352,6 @@ cmv.onpointerup=cmv.onpointercancel=e=>{cptrs.delete(e.pointerId)};
 cmr.oninput=()=>{const r=cmv.getBoundingClientRect();czoom(r.width/2,r.height/2,cs0*cmr.value)};
 document.getElementById('cmp2').onclick=()=>{const r=cmv.getBoundingClientRect();czoom(r.width/2,r.height/2,cs*1.4)};
 document.getElementById('cmm').onclick=()=>{const r=cmv.getBoundingClientRect();czoom(r.width/2,r.height/2,cs/1.4)};
+document.getElementById('dig').onclick=()=>{if(!Object.keys(IG).length){alert('沒有略過紀錄');return}IG={};saveI();if(dshow)dupList()};
 </script>
 </body></html>
