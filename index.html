@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.json">
-<title>水彩色票 v2.16</title>
+<title>水彩色票 v2.18</title>
 <style>
 :root{--bg:#f4f3ef;--card:#fff;--tx:#1c1c1e;--sub:#6e6e73;--bd:#e0ded8}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--card:#1e1e20;--tx:#f2f2f2;--sub:#9a9aa0;--bd:#333}}
@@ -91,12 +91,11 @@ html,body,button,input,select,label,a,#cmp,#pk,#md{touch-action:manipulation;-we
 #cl .card{cursor:pointer}
 #mf{display:none;margin-bottom:6px}#mf input{margin-bottom:8px}#mf .h{font-size:12px;color:var(--sub);margin:0 2px 6px}
 .pp{font-size:12px;color:var(--sub);margin-top:3px;line-height:1.35}
-#lf select,#lf button{font-size:18px;padding:12px}
-.lv .card{padding:14px;gap:14px}.lv .sw{width:92px;height:92px;font-size:24px}.lv .nm{font-size:22px}.lv .ln{font-size:16px;margin-top:4px;line-height:1.4}.lv .pp{font-size:15px;line-height:1.45}.lv .st{font-size:17px}.lv .st input{width:28px;height:28px}.lv .hb{font-size:40px}.lv .cnt{font-size:17px}.lv .empty{font-size:18px}
+#lf{flex-direction:column;gap:0;margin-bottom:0}#lf select,#lf button{flex:none;width:100%;margin:0 0 12px;font-size:16px;padding:10px;font-weight:600}
 </style></head><body>
-<h1>水彩色票<small>v2.16</small></h1>
+<h1>水彩色票<small>v2.18</small></h1>
 <div class="tabs"><button id="t1" class="on">查詢</button><button id="t2">清單</button><button id="t3">新增</button><button id="t4">資料</button></div>
-<div id="lf"><select id="sel"><option value="re">需補貨（補貨欄有勾）</option><option value="h">所有愛心 ♥</option><option value="st">有存貨 ✓</option><option value="any">所有已標記</option></select><select id="lbf"></select><button id="cp">複製</button></div>
+<div id="lf"><select id="sel" class="wide"><option value="re">需補貨（補貨欄有勾）</option><option value="h">所有愛心 ♥</option><option value="st">有存貨 ✓</option><option value="any">所有已標記</option></select><select id="lbf" class="wide"></select><button id="cp" class="wide">複製</button></div>
 <div class="row"><input id="q" type="search" placeholder="輸入色號或英文名稱" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button id="kb" type="button">123</button></div>
 <div class="hint" id="hint">色號可輸入前幾碼；名稱可輸入部分英文字（如 sienna、blue）。右側按鈕可切換數字／文字鍵盤。色塊為近似色，僅供參考。</div>
 <select id="bf" class="wide"></select>
@@ -120,7 +119,7 @@ html,body,button,input,select,label,a,#cmp,#pk,#md{touch-action:manipulation;-we
 <button id="eu">上傳照片取色</button><input id="ef" type="file" accept="image/*" hidden><canvas id="ecv"></canvas>
 <label class="st"><input type="checkbox" id="esi">同時把取色處存成色票圖片</label>
 <button id="erm">移除色票圖片</button><button id="esv" class="pri">儲存</button><button id="ers">還原預設顏色</button><button id="ecl">取消</button></div></div>
-<div id="pk"><div class="ph"><button id="pcl">取消</button><div id="pcol"></div><span id="phx">#------</span><span style="font-size:11px;opacity:.6">v2.16</span><button id="pok" class="pri">使用此顏色</button></div>
+<div id="pk"><div class="ph"><button id="pcl">取消</button><div id="pcol"></div><span id="phx">#------</span><span style="font-size:11px;opacity:.6">v2.18</span><button id="pok" class="pri">使用此顏色</button></div>
 <div id="pv"><canvas id="pc"></canvas><div id="pe"><div class="ring"></div><div class="ln2"></div><div class="hd">⌖</div></div></div>
 <div class="pz"><button id="pm">－</button><input type="range" id="pr" min="0.8" max="16" step="0.1" value="1"><button id="pp">＋</button><button id="pt">拖曳：滴管</button></div></div>
 <div id="cmp"><div class="tb"><div id="cmsw"></div><div id="cmt"></div><div class="col"><button id="cmed">編輯</button><button id="cmx">關閉</button></div></div>
@@ -140,7 +139,7 @@ const DESC={
 '珍珠銀色':'Pearl Silver 系列，共 8 色，帶銀色珍珠光澤的顏料，有紅、橙、黃、綠、藍、紫、黑和純珍珠銀。',
 '珍珠金色':'Pearl Gold 系列，共 8 色，帶金色珍珠光澤的顏料，色別和珍珠銀色相同。',
 'Cotman':'溫莎牛頓 Cotman 等級，是價位較平價的水彩系列，共 49 色，色名多數帶有 Hue（仿色）字樣。'};
-const CK=`下方色票圖是溫莎牛頓官方色卡，分成左右兩張，S1 到 S4 所有顏色都在同一份色卡上，要看某色屬於哪個系列，請看色號下面的代碼。例如「459 AA S3 I St」：459 是色號、AA 是耐久度、S3 是系列、I 是 ASTM 耐光等級、St 是染色性。
+const CK=`下方色票圖是溫莎牛頓官方色卡，S1 到 S4 所有顏色都在同一份色卡上，要看某色屬於哪個系列，請看色號下面的代碼。例如「459 AA S3 I St」：459 是色號、AA 是耐久度、S3 是系列、I 是 ASTM 耐光等級、St 是染色性。
 <br><br><b>代碼說明（Key to Coding）</b>
 <br>‧耐久度：AA＝極耐久（Extremely Permanent）；A＝耐久（Permanent）；B＝中等耐久（Moderately Durable）。
 <br>‧S＝系列編號（Series Number），也就是價格等級。
@@ -225,7 +224,7 @@ function info(){const n=Object.values(S).filter(o=>o.h||o.s||o.r).length;documen
 function setView(v){view=v;['q','l','a','d'].forEach((x,i)=>document.getElementById('t'+(i+1)).classList.toggle('on',v===x));
  document.querySelector('.row').style.display=v==='q'?'flex':'none';document.getElementById('hint').style.display=v==='q'?'block':'none';
  document.getElementById('all').style.display=v==='q'?'block':'none';document.getElementById('imt').style.display=v==='q'?'block':'none';document.getElementById('bf').style.display=v==='q'?'block':'none';document.getElementById('sf').style.display=v==='q'?'block':'none';
- document.getElementById('lf').style.display=v==='l'?'flex':'none';out.classList.toggle('lv',v==='l');document.getElementById('dv').style.display=v==='d'?'block':'none';document.getElementById('av').style.display=v==='a'?'block':'none';render()}
+ document.getElementById('lf').style.display=v==='l'?'flex':'none';document.getElementById('dv').style.display=v==='d'?'block':'none';document.getElementById('av').style.display=v==='a'?'block':'none';render()}
 const nc=document.getElementById('nc'),cv=document.getElementById('cv');
 nc.oninput=()=>document.getElementById('nh').textContent=nc.value.toUpperCase();
 document.getElementById('up').onclick=()=>document.getElementById('pic').click();
