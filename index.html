@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.json">
-<title>水彩色票 v2.13</title>
+<title>水彩色票 v2.14</title>
 <style>
 :root{--bg:#f4f3ef;--card:#fff;--tx:#1c1c1e;--sub:#6e6e73;--bd:#e0ded8}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--card:#1e1e20;--tx:#f2f2f2;--sub:#9a9aa0;--bd:#333}}
@@ -90,8 +90,9 @@ html,body,button,input,select,label,a,#cmp,#pk,#md{touch-action:manipulation;-we
 #av .del,#cl .del{width:auto!important;margin:0!important;padding:6px 10px!important;font-size:13px!important;flex:none}
 #cl .card{cursor:pointer}
 #mf{display:none;margin-bottom:6px}#mf input{margin-bottom:8px}#mf .h{font-size:12px;color:var(--sub);margin:0 2px 6px}
+.pp{font-size:12px;color:var(--sub);margin-top:3px;line-height:1.35}
 </style></head><body>
-<h1>水彩色票<small>v2.13</small></h1>
+<h1>水彩色票<small>v2.14</small></h1>
 <div class="tabs"><button id="t1" class="on">查詢</button><button id="t2">清單</button><button id="t3">新增</button><button id="t4">資料</button></div>
 <div id="lf"><select id="sel"><option value="re">需補貨（補貨欄有勾）</option><option value="h">所有愛心 ♥</option><option value="st">有存貨 ✓</option><option value="any">所有已標記</option></select><select id="lbf"></select><button id="cp">複製</button></div>
 <div class="row"><input id="q" type="search" placeholder="輸入色號或英文名稱" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button id="kb" type="button">123</button></div>
@@ -117,7 +118,7 @@ html,body,button,input,select,label,a,#cmp,#pk,#md{touch-action:manipulation;-we
 <button id="eu">上傳照片取色</button><input id="ef" type="file" accept="image/*" hidden><canvas id="ecv"></canvas>
 <label class="st"><input type="checkbox" id="esi">同時把取色處存成色票圖片</label>
 <button id="erm">移除色票圖片</button><button id="esv" class="pri">儲存</button><button id="ers">還原預設顏色</button><button id="ecl">取消</button></div></div>
-<div id="pk"><div class="ph"><button id="pcl">取消</button><div id="pcol"></div><span id="phx">#------</span><span style="font-size:11px;opacity:.6">v2.13</span><button id="pok" class="pri">使用此顏色</button></div>
+<div id="pk"><div class="ph"><button id="pcl">取消</button><div id="pcol"></div><span id="phx">#------</span><span style="font-size:11px;opacity:.6">v2.14</span><button id="pok" class="pri">使用此顏色</button></div>
 <div id="pv"><canvas id="pc"></canvas><div id="pe"><div class="ring"></div><div class="ln2"></div><div class="hd">⌖</div></div></div>
 <div class="pz"><button id="pm">－</button><input type="range" id="pr" min="0.8" max="16" step="0.1" value="1"><button id="pp">＋</button><button id="pt">拖曳：滴管</button></div></div>
 <div id="cmp"><div class="tb"><div id="cmsw"></div><div id="cmt"></div><div class="col"><button id="cmed">編輯</button><button id="cmx">關閉</button></div></div>
@@ -151,6 +152,8 @@ const CK=`下方色票圖是溫莎牛頓官方色卡，分成左右兩張，S1 �
 <br>‧ASTM 耐光等級：I＝耐光性極佳（Excellent lightfastness），適合藝術創作的永久性顏料；II＝耐光性很好（Very good lightfastness），也適合藝術創作。色號下面沒有 ASTM 等級的，請參考溫莎牛頓自己的耐久度（AA、A、B）。
 <br>‧規格：109 色有 5ml／14ml 管裝，24 色有 37ml 管裝；另有 108 色半塊（Half Pans）和 72 色全塊（Whole Pans）。`;
 ['專家 S1','專家 S2','專家 S3','專家 S4'].forEach(k=>{DESC[k]+='<br><br>'+CK});
+const PROP={"347":["AA","I",""],"025":["A","","St"],"086":["A","I","St"],"898":["A","I",""],"722":["A","","St"],"730":["A","I","St"],"348":["AA","",""],"016":["A","II","St"],"653":["A","I","St"],"118":["A","I","St"],"907":["A","I",""],"649":["AA","",""],"106":["A","I","St"],"903":["A","I",""],"603":["A","II","St"],"094":["A","I","St"],"901":["A","I",""],"097":["A","I",""],"895":["A","I",""],"726":["A","","St"],"576":["A","II","St"],"548":["A","II",""],"725":["A","","St"],"466":["A","","St"],"321":["A","",""],"180":["AA","",""],"263":["A","I",""],"710":["A","I",""],"667":["A","I",""],"178":["AA","I",""],"709":["A","II","St"],"010":["B","",""],"538":["A","I","St"],"707":["A","II","St"],"140":["AA","I",""],"137":["AA","I",""],"459":["AA","I","St"],"311":["A","I","St"],"503":["A","I","St"],"447":["A","II","St"],"638":["AA","I",""],"294":["A","",""],"422":["AA","I",""],"425":["AA","I",""],"745":["AA","I",""],"744":["AA","I",""],"552":["AA","I",""],"285":["AA","I","St"],"554":["AA","I",""],"076":["AA","I",""],"676":["AA","I","St"],"609":["AA","I",""],"322":["A","II","St"],"465":["A","II","St"],"430":["A","II","St"],"331":["AA","I",""],"337":["AA","I",""],"386":["AA","I",""],"217":["AA","I",""],"150":["AA","I",""],"267":["A","II",""],"108":["A","I",""],"890":["A","I",""],"731":["A","II",""],"319":["A","II",""],"111":["A","I",""],"891":["A","I",""],"089":["A","I",""],"899":["A","I",""],"724":["A","II",""],"723":["A","","St"],"650":["A","I",""],"004":["B","","St"],"479":["A","","St"],"502":["A","II","St"],"587":["B","",""],"448":["B","",""],"545":["A","",""],"489":["A","I","St"],"192":["AA","I",""],"491":["A","I",""],"550":["A","I",""],"672":["A","I",""],"733":["A","","St"],"379":["A","II",""],"526":["A","","St"],"697":["A","I",""],"191":["AA","",""],"190":["AA","I",""],"185":["AA","I",""],"184":["AA","",""],"719":["A","I","St"],"692":["AA","I",""],"721":["A","I","St"],"637":["AA","I",""],"460":["A","","St"],"547":["A","","St"],"059":["AA","I",""],"381":["AA","",""],"074":["AA","I",""],"362":["AA","",""],"678":["AA","I","St"],"317":["AA","I",""],"056":["A","","St"],"537":["AA","",""],"507":["A","","St"],"470":["A","","St"],"125":["AA","I","St"],"644":["AA","I",""]};
+const ppH=c=>c.perm?`<div class="pp">耐久度 ${c.perm}・耐光等級 ${c.astm?'ASTM '+c.astm:'—'}・染色性 ${c.st?'有（St）':'—'}</div>`:'';
 const D={
 '專家 S1':P(`722||Winsor Lemon|#FFF231|;730||Winsor Yellow|#FEF201|;653||Transparent Yellow|#FFE603|;267||New Gamboge|#FED000|;731||Winsor Yellow Deep|#F79522|;319||Indian Yellow|#F9961F|;724||Winsor Orange|#F57221|;723||Winsor Orange (Red Shade)|#EE5226|;725||Winsor Red Deep|#A71E2E|;726||Winsor Red|#E12B2D|;004||Alizarin Crimson|#A4282B|;733||Winsor Violet (Dioxazine)|#2D0C55|;538||Prussian Blue|#12266E|;707||Winsor Blue (Green Shade)|#095296|;709||Winsor Blue (Red Shade)|#095195|;010||Antwerp Blue|#15356B|;719||Winsor Green (Blue Shade)|#2F473A|;721||Winsor Green (Yellow Shade)|#02934B|;637||Terre Verte|#449C59|;311||Hooker's Green|#079856|;503||Permanent Sap Green|#3A8E37|;447||Olive Green|#899240|;638||Terre Verte (Yellow Shade)|#7C6E45|;744||Yellow Ochre|#E59A36|;552||Raw Sienna|#D88A38|;422||Naples Yellow|#FDCC72|;425||Naples Yellow Deep|#FBB92E|;745||Yellow Ochre Light|#ECA23C|;059||Brown Ochre|#CC6439|;381||Magnesium Brown|#BF5C35|;074||Burnt Sienna|#BC3F33|;362||Light Red|#D54E20|;678||Venetian Red|#C14730|;317||Indian Red|#832B20|;056||Brown Madder|#B63C31|;554||Raw Umber|#4D3A29|;076||Burnt Umber|#5F3833|;676||Vandyke Brown|#140708|;609||Sepia|#4A3F34|;322||Indigo|#020D27|;465||Payne's Gray|#0D2E3D|;430||Neutral Tint|#312E2F|;331||Ivory Black|#262216|;337||Lamp Black|#242122|;386||Mars Black|#1C1717|;217||Davy's Gray|#A8AC88|;150||Chinese White|#FFFFFF|;644||Titanium White (Opaque White)|#FFFFFF|`),
 '專家 S2':P(`348||Lemon Yellow Deep|#FEE915|;285||Gold Ochre|#F78221|;603||Scarlet Lake|#EE2928|;470||Perylene Violet|#3E2024|;125||Caput Mortuum Violet|#863C3B|;537||Potter's Pink|#AF5269|;448||Opera Rose|#E3358E|;672||Ultramarine Violet|#664B9F|;263||French Ultramarine|#08519C|;667||Ultramarine (Green Shade)|#0459AA|;379||Manganese Blue Hue|#04A9DE|;526||Phthalo Turquoise|#036A7D|;294||Green Gold|#C3AC39|;460||Perylene Green|#1A1C1C|`),
@@ -174,7 +177,7 @@ try{C=JSON.parse(localStorage.getItem('wn_custom')||'[]')}catch(e){}
 const saveC=()=>{try{localStorage.setItem('wn_custom',JSON.stringify(C))}catch(e){}};
 function build(){const MG={W206:'W006',W207:'W007',W307:'W107',W308:'W108'};for(const m of [S,O,H])Object.keys(m).forEach(k=>{if(k.startsWith('透明水彩 W系列|')){const n=k.split('|')[1];m['一般色|'+(MG[n]||n)]=m[k];delete m[k]}else if(k.startsWith('C系列|')||k.startsWith('Winton 油畫|'))delete m[k]});ALL=[];for(const k in D)for(const [n,name,hex,alt,ser] of D[k])ALL.push({n:String(n),name,hex,alt,ser,line:k,brand:BR[k]});
  C.forEach(c=>ALL.push({n:String(c.n),name:c.name,hex:c.hex,line:c.line,brand:c.brand||'自訂',img:c.img,custom:1}));
- ALL.forEach(c=>{c.k=c.line+'|'+c.n});{const KS=new Set(ALL.map(c=>c.k));for(const m of [S,O,H])Object.keys(m).forEach(k=>{if(!KS.has(k))delete m[k]})}ALL=ALL.filter(c=>!H[c.k]);ALL.forEach((c,i)=>{c.i=i;const o=O[c.k];if(o&&!c.custom){c.hex=o.hex||c.hex;c.img=o.img;c.edited=1}});ALL_ORDER=[...new Set(ALL.map(c=>c.line))];
+ ALL.forEach(c=>{c.k=c.line+'|'+c.n;if(/^專家 S[1-4]$/.test(c.line)){const q=PROP[c.n];if(q){c.perm=q[0];c.astm=q[1];c.st=q[2]}}});{const KS=new Set(ALL.map(c=>c.k));for(const m of [S,O,H])Object.keys(m).forEach(k=>{if(!KS.has(k))delete m[k]})}ALL=ALL.filter(c=>!H[c.k]);ALL.forEach((c,i)=>{c.i=i;const o=O[c.k];if(o&&!c.custom){c.hex=o.hex||c.hex;c.img=o.img;c.edited=1}});ALL_ORDER=[...new Set(ALL.map(c=>c.line))];
  {const bf=document.getElementById('bf'),v=bf.value,bs=[...new Set(ALL.map(c=>c.brand))];bf.innerHTML='<option value="">全部廠牌</option>'+bs.map(x=>`<option>${x}</option>`).join('');bf.value=bs.includes(v)?v:'';const lb=document.getElementById('lbf'),lv=lb.value;lb.innerHTML='<option value="">全部廠牌</option>'+bs.map(x=>`<option>${x}</option>`).join('');lb.value=bs.includes(lv)?lv:'';fillSf();document.getElementById('bl').innerHTML=bs.map(x=>`<option value="${x}">`).join('')}
  document.getElementById('sl').innerHTML=ALL_ORDER.map(x=>`<option value="${x}">`).join('')}
 const norm=t=>t.toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -184,7 +187,7 @@ let q=document.getElementById('q');const out=document.getElementById('out');
 build();let view='q',showAll=false;
 const txt=h=>{const v=parseInt(h.slice(1),16),r=v>>16,g=v>>8&255,b=v&255;return (r*299+g*587+b*114)/1000>150?'#000':'#fff'};
 const st=c=>S[c.k]||{};
-function card(c){const o=st(c);return `<div class="card"><div class="sw" data-e="${c.i}" style="${swS(c.hex,c.img)};color:${c.img?'#fff;text-shadow:0 0 3px #000':txt(c.hex)}">${c.n}</div><div class="mid"><div class="nm">${c.name}${c.edited?' ✎':''}</div><div class="ln"><span class="bd">${c.brand}</span>${c.line} · ${c.n}${c.alt?' / '+c.alt.replace(/ /g,' / '):''}${c.ser?' · Series '+c.ser:''}</div></div><div class="act"><button class="hb ${o.h?'on':''}" data-h="${c.i}">${o.h?'♥':'♡'}</button><label class="st"><input type="checkbox" data-s="${c.i}" ${o.s?'checked':''}>存貨</label><label class="st"><input type="checkbox" data-r="${c.i}" ${o.r?'checked':''}>補貨</label></div></div>`}
+function card(c){const o=st(c);return `<div class="card"><div class="sw" data-e="${c.i}" style="${swS(c.hex,c.img)};color:${c.img?'#fff;text-shadow:0 0 3px #000':txt(c.hex)}">${c.n}</div><div class="mid"><div class="nm">${c.name}${c.edited?' ✎':''}</div><div class="ln"><span class="bd">${c.brand}</span>${c.line} · ${c.n}${c.alt?' / '+c.alt.replace(/ /g,' / '):''}${c.ser?' · Series '+c.ser:''}</div>${ppH(c)}</div><div class="act"><button class="hb ${o.h?'on':''}" data-h="${c.i}">${o.h?'♥':'♡'}</button><label class="st"><input type="checkbox" data-s="${c.i}" ${o.s?'checked':''}>存貨</label><label class="st"><input type="checkbox" data-r="${c.i}" ${o.r?'checked':''}>補貨</label></div></div>`}
 function listItems(){const m=document.getElementById('sel').value;
  const lb=document.getElementById('lbf').value;
  return ALL.filter(c=>{if(lb&&c.brand!==lb)return false;const o=st(c);return m==='re'?o.r:m==='h'?o.h:m==='st'?o.s:(o.h||o.s||o.r)}).sort((a,b)=>a.line.localeCompare(b.line)||a.n.localeCompare(b.n))}
@@ -356,7 +359,7 @@ document.getElementById('imt').onclick=()=>{imgOn=!imgOn;try{localStorage.setIte
 const cmp=document.getElementById('cmp'),cmv=document.getElementById('cmv'),cmi=document.getElementById('cmi'),cmr=document.getElementById('cmr');
 let cidx=null,ck=0,cs=1,cs0=1,ctx=0,cty=0,cptrs=new Map(),clast={x:0,y:0},cld=1,clc={x:0,y:0};
 function cmRefresh(){if(cmp.style.display!=='flex'||cidx==null)return;const c=ALL[cidx];if(!c)return;const sw=document.getElementById('cmsw');sw.style.cssText=`background:${c.hex};color:${txt(c.hex)}`;sw.textContent=c.n;
- document.getElementById('cmt').innerHTML=`<b>${c.name}</b>${c.brand} · ${c.line}${c.alt?' / '+c.alt.replace(/ /g,' / '):''}<br>${c.hex.toUpperCase()}`}
+ document.getElementById('cmt').innerHTML=`<b>${c.name}</b>${c.brand} · ${c.line}${c.alt?' / '+c.alt.replace(/ /g,' / '):''}<br>${c.hex.toUpperCase()}${c.perm?'<br>耐久度 '+c.perm+'・耐光 '+(c.astm?'ASTM '+c.astm:'—')+'・染色 '+(c.st?'St':'—'):''}`}
 function capply(){cmi.style.transform=`translate(${ctx}px,${cty}px) scale(${cs})`;cmr.value=cs/cs0}
 function cfit(){const r=cmv.getBoundingClientRect();cs0=r.width/cmi.naturalWidth;cs=cs0;ctx=0;cty=0;capply()}
 function czoom(cx,cy,ns){ns=Math.min(cs0*6,Math.max(cs0*.8,ns));ctx=cx-(cx-ctx)*ns/cs;cty=cy-(cy-cty)*ns/cs;cs=ns;capply()}
