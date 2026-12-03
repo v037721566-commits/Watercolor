@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.json">
-<title>水彩色票 v2.11</title>
+<title>水彩色票 v2.12</title>
 <style>
 :root{--bg:#f4f3ef;--card:#fff;--tx:#1c1c1e;--sub:#6e6e73;--bd:#e0ded8}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--card:#1e1e20;--tx:#f2f2f2;--sub:#9a9aa0;--bd:#333}}
@@ -91,7 +91,7 @@ html,body,button,input,select,label,a,#cmp,#pk,#md{touch-action:manipulation;-we
 #cl .card{cursor:pointer}
 #mf{display:none;margin-bottom:6px}#mf input{margin-bottom:8px}#mf .h{font-size:12px;color:var(--sub);margin:0 2px 6px}
 </style></head><body>
-<h1>水彩色票<small>v2.11</small></h1>
+<h1>水彩色票<small>v2.12</small></h1>
 <div class="tabs"><button id="t1" class="on">查詢</button><button id="t2">清單</button><button id="t3">新增</button><button id="t4">資料</button></div>
 <div id="lf"><select id="sel"><option value="re">需補貨（補貨欄有勾）</option><option value="h">所有愛心 ♥</option><option value="st">有存貨 ✓</option><option value="any">所有已標記</option></select><select id="lbf"></select><button id="cp">複製</button></div>
 <div class="row"><input id="q" type="search" placeholder="輸入色號或英文名稱" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button id="kb" type="button">123</button></div>
@@ -117,7 +117,7 @@ html,body,button,input,select,label,a,#cmp,#pk,#md{touch-action:manipulation;-we
 <button id="eu">上傳照片取色</button><input id="ef" type="file" accept="image/*" hidden><canvas id="ecv"></canvas>
 <label class="st"><input type="checkbox" id="esi">同時把取色處存成色票圖片</label>
 <button id="erm">移除色票圖片</button><button id="esv" class="pri">儲存</button><button id="ers">還原預設顏色</button><button id="ecl">取消</button></div></div>
-<div id="pk"><div class="ph"><button id="pcl">取消</button><div id="pcol"></div><span id="phx">#------</span><span style="font-size:11px;opacity:.6">v2.11</span><button id="pok" class="pri">使用此顏色</button></div>
+<div id="pk"><div class="ph"><button id="pcl">取消</button><div id="pcol"></div><span id="phx">#------</span><span style="font-size:11px;opacity:.6">v2.12</span><button id="pok" class="pri">使用此顏色</button></div>
 <div id="pv"><canvas id="pc"></canvas><div id="pe"><div class="ring"></div><div class="ln2"></div><div class="hd">⌖</div></div></div>
 <div class="pz"><button id="pm">－</button><input type="range" id="pr" min="0.8" max="16" step="0.1" value="1"><button id="pp">＋</button><button id="pt">拖曳：滴管</button></div></div>
 <div id="cmp"><div class="tb"><div id="cmsw"></div><div id="cmt"></div><div class="col"><button id="cmed">編輯</button><button id="cmx">關閉</button></div></div>
@@ -197,12 +197,15 @@ let imgOn=true;try{imgOn=localStorage.getItem('wn_img')!=='0'}catch(e){}
 const imgsH=l=>IMGS[l]?`<div class="ims">`+IMGS[l].map(([n,h,w])=>`<img class="zi" data-n="${n}" src="img/${n}.jpg" style="aspect-ratio:${w||1300}/${h}" onerror="imgErr(this)" alt="${l}色票圖">`).join('')+`<div class="cap">色票圖，點一下可放大</div></div>`:'';
 const descH=l=>DESC[l]?`<div class="ds">${DESC[l]}</div>`+(imgOn?imgsH(l):''):'';
 function fillSf(){const sf=document.getElementById('sf'),b=document.getElementById('bf').value,v=sf.value,ls=[...new Set(ALL.filter(c=>!b||c.brand===b).map(c=>c.line))];sf.innerHTML='<option value="">全部色系</option>'+ls.map(x=>`<option>${x}</option>`).join('');sf.value=ls.includes(v)?v:''}
+function groupedH(list){let h='',L='';const r=list.slice().sort((a,b)=>ALL_ORDER.indexOf(a.line)-ALL_ORDER.indexOf(b.line)||a.n.localeCompare(b.n));
+ r.forEach(c=>{if(c.brand+c.line!==L){L=c.brand+c.line;h+=`<div class="gh">${c.brand} · ${c.line}</div>`+descH(c.line)}h+=card(c)});return `<div class="cnt">共 ${r.length} 筆</div>`+h}
 function render(){
  if(view==='l'){const r=listItems();out.innerHTML=`<div class="cnt">共 ${r.length} 筆</div>`+(r.length?r.map(card).join(''):'<div class="empty">目前沒有符合的色號</div>');return}
  if(view==='d'||view==='a'){out.innerHTML='';view==='d'?info():avList();return}
- if(showAll){let h='',L='';const r=ALL.filter(bfOk).sort((a,b)=>ALL_ORDER.indexOf(a.line)-ALL_ORDER.indexOf(b.line)||a.n.localeCompare(b.n));r.forEach(c=>{if(c.brand+c.line!==L){L=c.brand+c.line;h+=`<div class="gh">${c.brand} · ${c.line}</div>`+descH(c.line)}h+=card(c)});out.innerHTML=`<div class="cnt">共 ${r.length} 筆</div>`+h;return}
+ if(showAll){out.innerHTML=groupedH(ALL.filter(bfOk));return}
  const s=(document.getElementById('q')||q).value.trim().toLowerCase();
- if(!s){const sv=document.getElementById('sf').value;if(sv){const r=ALL.filter(bfOk).sort((a,b)=>a.n.localeCompare(b.n));out.innerHTML=descH(sv)+`<div class="cnt">共 ${r.length} 筆</div>`+r.map(card).join('');return}let h='<div class="cnt">請輸入色號或名稱查詢；下面是各色系的說明。</div>';const seen=new Set();ALL.filter(bfOk).forEach(c=>{if(seen.has(c.line))return;seen.add(c.line);h+=`<div class="gh">${c.brand} · ${c.line}</div>`+descH(c.line)});out.innerHTML=h;return}
+ if(!s){const sv=document.getElementById('sf').value;if(sv){const r=ALL.filter(bfOk).sort((a,b)=>a.n.localeCompare(b.n));out.innerHTML=descH(sv)+`<div class="cnt">共 ${r.length} 筆</div>`+r.map(card).join('');return}if(document.getElementById('bf').value){out.innerHTML=groupedH(ALL.filter(bfOk));return}
+ let h='<div class="cnt">請輸入色號或名稱查詢；下面是各色系的說明。</div>';const seen=new Set();ALL.filter(bfOk).forEach(c=>{if(seen.has(c.line))return;seen.add(c.line);h+=`<div class="gh">${c.brand} · ${c.line}</div>`+descH(c.line)});out.innerHTML=h;return}
  const m=s.match(/^(?:w{1,2}|wg|g)?(\d+)$/),dg=m&&m[1],ns=x=>(x||'').toLowerCase().replace(/^w*g?/,'');
  const r=ALL.filter(bfOk).filter(c=>dg?[c.n,...(c.alt?c.alt.split(' '):[])].some(x=>ns(x).startsWith(dg)):norm(c.name).includes(norm(s)))
   .sort((a,b)=>((dg&&ns(a.n)===dg)?0:1)-((dg&&ns(b.n)===dg)?0:1)||a.n.localeCompare(b.n));
