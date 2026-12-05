@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.json">
-<title>水彩色票 v2.29</title>
+<title>水彩色票 v2.30</title>
 <style>
 :root{--bg:#f4f3ef;--card:#fff;--tx:#1c1c1e;--sub:#6e6e73;--bd:#e0ded8}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--card:#1e1e20;--tx:#f2f2f2;--sub:#9a9aa0;--bd:#333}}
@@ -109,7 +109,7 @@ html,body,button,input,select,label,a,#cmp,#pk,#md{touch-action:manipulation;-we
 .tabs button{font-size:19px;padding:11px 4px}.wide,select.wide,#lf .chip,#lf select,#lf button{font-size:18px}.brow button{font-size:17px}button#all{font-size:17px}
 #cmp .bt button,#cmp .tb button{font-size:17px}#dv button,#av button,#md button{font-size:18px}#pk .ph button,#pk .pz button{font-size:18px}
 </style></head><body>
-<header id="hd"><div class="tabs"><button id="t1" class="on">查詢</button><button id="t2">清單</button><button id="t3">新增</button><button id="t4">資料</button></div><div class="row"><input id="q" type="search" enterkeyhint="search" placeholder="輸入色號或英文名稱" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button id="all" type="button">顯示所有色票</button></div></header>
+<header id="hd"><div class="tabs"><button id="t1" class="on">查詢</button><button id="t2">清單</button><button id="t3">新增</button><button id="t4">資料</button></div><div class="row"><input id="q" type="search" enterkeyhint="search" placeholder="輸入顏色" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button id="all" type="button">顯示所有色票</button></div></header>
 <div id="lf"><div class="chips" id="chips"><button class="chip" data-f="h">♥</button><button class="chip" data-f="s">存貨</button><button class="chip" data-f="r">補貨</button></div><select id="lbf" class="wide"></select><button id="cp" class="wide">複製</button></div>
 
 <div class="hint" id="hint">色號可輸入前幾碼；名稱可輸入部分英文字（如 sienna、blue）。按右側「顯示所有色票」可列出全部色票。色塊為近似色，僅供參考。</div>
@@ -125,14 +125,14 @@ html,body,button,input,select,label,a,#cmp,#pk,#md{touch-action:manipulation;-we
 <button id="addb" class="pri">加入資料庫</button>
 <div class="gh">已新增的色票</div><div id="cl"></div></div>
 <div id="dv"><button id="ex">匯出清單及新增</button><button id="exc">複製備份文字</button><button id="imf">從檔案匯入</button><input id="file" type="file" accept=".json,application/json" hidden><button id="exe">匯出編輯後色票</button><button id="ime">匯入編輯後色票</button><input id="efile" type="file" accept=".json,application/json" hidden><button id="clr" class="red">清除所有標記</button><div class="gh">重複色票管理</div><select id="dsel" class="wide"><option value="name">同廠牌・同名稱</option><option value="num">同廠牌・同色號</option><option value="hex">同廠牌・同色碼</option></select>
-<button id="dfind">找出重複色票</button><button class="dd" style="display:none">完成</button><div id="dg"></div><button class="dd" style="display:none">完成</button><button id="dres">還原已刪除的內建色票</button><button id="dig">清除「略過」紀錄</button><button id="rl">重新載入最新版</button><div class="cnt" id="info"></div><div class="cnt" id="ver">水彩色票 v2.29</div></div>
+<button id="dfind">找出重複色票</button><button class="dd" style="display:none">完成</button><div id="dg"></div><button class="dd" style="display:none">完成</button><button id="dres">還原已刪除的內建色票</button><button id="dig">清除「略過」紀錄</button><button id="rl">重新載入最新版</button><div class="cnt" id="info"></div><div class="cnt" id="ver">水彩色票 v2.30</div></div>
 <div id="out"></div>
 <div id="md"><div class="mb"><div class="gh" id="mt" style="margin-top:0"></div><div id="mp"></div><div id="mi"></div><div id="mf"><div class="h">自訂色票資訊</div><input type="text" id="mfl" placeholder="系列"><input type="text" id="mfb" placeholder="廠牌"><input type="text" id="mfn" placeholder="色號"><input type="text" id="mfm" placeholder="名稱"></div>
 <div class="r"><input type="color" id="ec"><input type="text" id="eh" maxlength="7"></div>
 <button id="eu">上傳照片取色</button><input id="ef" type="file" accept="image/*" hidden><canvas id="ecv"></canvas>
 <label class="st"><input type="checkbox" id="esi">同時把取色處存成色票圖片</label>
 <button id="erm">移除色票圖片</button><button id="esv" class="pri">儲存</button><button id="ers">還原預設顏色</button><button id="ecl">取消</button></div></div>
-<div id="pk"><div class="ph"><button id="pcl">取消</button><div id="pcol"></div><span id="phx">#------</span><span style="font-size:11px;opacity:.6">v2.29</span><button id="pok" class="pri">使用此顏色</button></div>
+<div id="pk"><div class="ph"><button id="pcl">取消</button><div id="pcol"></div><span id="phx">#------</span><span style="font-size:11px;opacity:.6">v2.30</span><button id="pok" class="pri">使用此顏色</button></div>
 <div id="pv"><canvas id="pc"></canvas><div id="pe"><div class="ring"></div><div class="ln2"></div><div class="hd">⌖</div></div></div>
 <div class="pz"><button id="pm">－</button><input type="range" id="pr" min="0.8" max="16" step="0.1" value="1"><button id="pp">＋</button><button id="pt">移動游標</button></div></div>
 <div id="cmp"><div class="tb"><div id="cmsw"></div><div id="cmpk"></div><div id="cmt"></div><div class="col"><button id="cmed">編輯</button><button id="cmx">關閉</button></div></div>
@@ -173,7 +173,7 @@ const hbH=c=>{if(!c.hb)return '';const [a,o,n,g,t,ci,u]=c.hb;const sy=[ '★'.re
 const ppH=c=>c.hb?hbH(c):c.perm?`<div class="pp">${[c.perm,c.tp,c.astm,c.st?'St':'',c.g].filter(Boolean).join('　')}</div>`:'';
 DESC['奧馬透明水彩']='奧馬（UMAE）透明水彩，每條 15ml，官方介紹為歷經多年研發、CP 值高的水彩顏料，適合剛入門、預算不高的人，由水彩名家郭明福老師和許敏雄老師試用推薦。全色系共 38 色，都已收錄。<br><br><b>特性標示說明</b><br>‧耐光度：★★★ 永固色（Permanent）、★★ 極不易褪色（Moderately Durable）、★ 易褪色（Fugitive）。<br>‧透明度：□ 透明、方塊內有斜線 半透明、方塊一半填黑 半不透明、實心方塊 不透明。<br>‧顏料代號：PW 白色、PY 黃色、PO 橙色、PR 紅色、PV 紫色、PB 藍色、PG 綠色、PBR 棕色、PBK 黑色顏料。';
 DESC['專家級珠光水彩']='奧馬專家級珠光水彩，用特選進口色粉調製，濃度含量極高、遮蓋力十足，可呈現類似燙金的閃亮效果，有些金粉色還能在紙上做出灑金效果。水彩、國畫、插畫、畫卡片都適用，寫英文花體字效果也很好。全系列共 28 色，分尊爵、華麗、璀璨三個系列，每系列 8 色，顏色不重複。<br>‧尊爵：610、622、628、630、638、636、639、665。<br>‧華麗：601、652、635、632、637、675、667、672。<br>‧璀璨：603、624、631、679、608、609、605、607。<br>色卡上的 28 色都已收錄，色卡沒有標示逐色的耐光度和透明度。';
-DESC['專家級手工透明水彩']='奧馬專家級手工透明水彩，每一個色塊都要花 4 到 6 個月純手工生產，色彩飽和度高、溶水性佳。全色系 24 色。目前資料庫只收錄你提供的色卡上出現的 12 色。<br><br><b>特性標示說明</b><br>‧耐光度：★★★ 永固色（Permanent）、★★ 極不易褪色（Moderately Durable）、★ 易褪色（Fugitive）。<br>‧透明度：□ 透明、方塊內有斜線 半透明、方塊一半填黑 半不透明、實心方塊 不透明。<br>‧顏料代號：PW 白色、PY 黃色、PO 橙色、PR 紅色、PV 紫色、PB 藍色、PG 綠色、PBR 棕色、PBK 黑色顏料。';
+DESC['專家級手工透明水彩']='奧馬專家級手工透明水彩，每一個色塊都要花 4 到 6 個月純手工生產，色彩飽和度高、溶水性佳。全色系 24 色。<br><br><b>特性標示說明</b><br>‧耐光度：★★★ 永固色（Permanent）、★★ 極不易褪色（Moderately Durable）、★ 易褪色（Fugitive）。<br>‧透明度：□ 透明、方塊內有斜線 半透明、方塊一半填黑 半不透明、實心方塊 不透明。<br>‧顏料代號：PW 白色、PY 黃色、PO 橙色、PR 紅色、PV 紫色、PB 藍色、PG 綠色、PBR 棕色、PBK 黑色顏料。';
 ['一般色','沉澱分離色','螢光色','不透明偏光色','透明偏光色','夜幕色','珍珠銀色','珍珠金色'].forEach(k=>{DESC[k]+='<br><br>好賓會用數字前綴區分管身容量，相同顏色的後兩碼通常一樣，例如 5ml（W0xx / W1xx）、15ml（W2xx / W3xx）、60ml（WW0xx / WW1xx）。'});
 const D={
 '專家 S1':P(`722||Winsor Lemon|#FFF231|;730||Winsor Yellow|#FEF201|;653||Transparent Yellow|#FFE603|;267||New Gamboge|#FED000|;731||Winsor Yellow Deep|#F79522|;319||Indian Yellow|#F9961F|;724||Winsor Orange|#F57221|;723||Winsor Orange (Red Shade)|#EE5226|;725||Winsor Red Deep|#A71E2E|;726||Winsor Red|#E12B2D|;004||Alizarin Crimson|#A4282B|;733||Winsor Violet (Dioxazine)|#2D0C55|;538||Prussian Blue|#12266E|;707||Winsor Blue (Green Shade)|#095296|;709||Winsor Blue (Red Shade)|#095195|;010||Antwerp Blue|#15356B|;719||Winsor Green (Blue Shade)|#2F473A|;721||Winsor Green (Yellow Shade)|#02934B|;637||Terre Verte|#449C59|;311||Hooker's Green|#079856|;503||Permanent Sap Green|#3A8E37|;447||Olive Green|#899240|;638||Terre Verte (Yellow Shade)|#7C6E45|;744||Yellow Ochre|#E59A36|;552||Raw Sienna|#D88A38|;422||Naples Yellow|#FDCC72|;425||Naples Yellow Deep|#FBB92E|;745||Yellow Ochre Light|#ECA23C|;059||Brown Ochre|#CC6439|;381||Magnesium Brown|#BF5C35|;074||Burnt Sienna|#BC3F33|;362||Light Red|#D54E20|;678||Venetian Red|#C14730|;317||Indian Red|#832B20|;056||Brown Madder|#B63C31|;554||Raw Umber|#4D3A29|;076||Burnt Umber|#5F3833|;676||Vandyke Brown|#140708|;609||Sepia|#4A3F34|;322||Indigo|#020D27|;465||Payne's Gray|#0D2E3D|;430||Neutral Tint|#312E2F|;331||Ivory Black|#262216|;337||Lamp Black|#242122|;386||Mars Black|#1C1717|;217||Davy's Gray|#A8AC88|;150||Chinese White|#FFFFFF|;644||Titanium White (Opaque White)|#FFFFFF|`),
@@ -218,7 +218,7 @@ function listItems(){const sel=['h','s','r'].filter(k=>LF[k]);if(!sel.length)ret
 const bfOk=c=>{const v=document.getElementById('bf').value,l=document.getElementById('sf').value;return (!v||c.brand===v)&&(!l||c.line===l)};
 const IMGS={'一般色':[['general-1',1602],['general-2',1586],['general-3',1212]],'沉澱分離色':[['granulating',974]],'螢光色':[['luminous',415]],'不透明偏光色':[['chromashine',772]],'透明偏光色':[['chromapearl',772]],'夜幕色':[['nightfall',195]],'珍珠銀色':[['pearlsilver',772]],'珍珠金色':[['pearlgold',772]],
 '專家 S1–S4':[['wn-pro-1',2016,1551],['wn-pro-2',2016,1552]],
-'奧馬透明水彩':[['umae-a1',1654,960],['umae-a2',1624,960],['umae-a3',1633,960],['umae-a4',221,960]],'專家級珠光水彩':[['umae-b',4562,889]],'專家級手工透明水彩':[['umae-c',3186,861]],
+'奧馬透明水彩':[['umae-a1',1654,960],['umae-a2',1624,960],['umae-a3',1633,960],['umae-a4',221,960]],'專家級珠光水彩':[['umae-b',4927,960]],'專家級手工透明水彩':[['umae-c',3331,900]],
 'Cotman':[['wn-cotman',1040]]};
 function imgErr(el){if(!el.dataset.t){el.dataset.t=1;el.src=el.src.replace('/img/','/');return}const n=el.getAttribute('data-n');const d=document.createElement('div');d.className='cap';d.style.color='#ff3b30';d.textContent='找不到圖片 '+n+'.jpg，請確認已上傳到 img 資料夾';el.replaceWith(d)}
 const GK=l=>/^專家 S[1-4]$/.test(l)?'專家 S1–S4':l;
@@ -229,20 +229,21 @@ const LEG={
 'Winsor & Newton':{t:'溫莎牛頓 代碼說明',s:[['耐久度',[['AA','極耐久（Extremely Permanent）'],['A','耐久（Permanent）'],['B','中等耐久（Moderately Durable）'],['C','不固定／易褪色（Fugitive）']]],['代碼',[['S','系列編號（Series Number），也就是價格等級'],['St','染色性強（Staining），顏料容易染進紙裡，較難洗掉或擦掉'],['G','顆粒沉澱（Granulation），顏料在紙上會出現顆粒狀的沉澱效果']]],['透明度符號',[['□','透明（Transparent）'],['〼','半透明（Semi-Transparent）'],['◪','半不透明（Semi-Opaque）'],['■','不透明（Opaque）']]],['ASTM 耐光等級',[['I','耐光性極佳（Excellent lightfastness），適合藝術創作的永久性顏料'],['II','耐光性很好（Very good lightfastness），也適合藝術創作']]]]},
 'Holbein':{t:'好賓 代碼說明',s:[['耐光性',[['★★★★','永固色'],['★★★','極不易褪色'],['★★','較不易褪色'],['★','易褪色']]],['透明度',[['○','透明'],['⦶','半透明'],['◐','半不透明'],['⬤','不透明']]],['染色性',[['■','染色（容易染進紙裡）'],['◩','半染色'],['□','不染色']]],['顆粒沉澱',[['G','顆粒沉澱']]],['毒性標示',[['Cd','含鎘'],['Co','含鈷'],['Cu','含銅']]]],n:'以數字前綴區分管身容量，相同顏色的後兩碼通常一樣，例如 5ml（W0xx / W1xx）、15ml（W2xx / W3xx）、60ml（WW0xx / WW1xx）。'},
 'UMAE 奧馬':{t:'UMAE 代碼說明',s:[['耐光度',[['★★★','永固色（Permanent）'],['★★','極不易褪色（Moderately Durable）'],['★','易褪色（Fugitive）']]],['透明度',[['□','透明'],['〼','半透明'],['◪','半不透明'],['■','不透明']]],['顏料代號',[['PW','白色'],['PY','黃色'],['PO','橙色'],['PR','紅色'],['PV','紫色'],['PB','藍色'],['PG','綠色'],['PBR','棕色'],['PBK','黑色顏料']]]]}};
-const legendH=b=>{const L=LEG[b];if(!legendOn||!L)return '';return `<div class="lg"><div class="lgt">${L.t}</div>`+L.s.map(([h,rows])=>`<div class="lgh">${h}</div>`+rows.map(([k,v])=>`<div class="lgr"><span class="lgk">${k}</span><span class="lgv">${v}</span></div>`).join('')).join('')+(L.n?`<div class="lgn">${L.n}</div>`:'')+`</div>`};
-const introH=l=>{const g=GK(l);return legendOn&&INTRO[g]?`<div class="ds">${INTRO[g]}</div>`:''};
-const descH=l=>introH(l)+(chartOn?imgsH(l):'');
+const bsel=()=>document.getElementById('bf').value;
+const legendH=b=>{const L=LEG[b];if(!legendOn||!L||!bsel())return '';return `<div class="lg"><div class="lgt">${L.t}</div>`+L.s.map(([h,rows])=>`<div class="lgh">${h}</div>`+rows.map(([k,v])=>`<div class="lgr"><span class="lgk">${k}</span><span class="lgv">${v}</span></div>`).join('')).join('')+(L.n?`<div class="lgn">${L.n}</div>`:'')+`</div>`};
+const introH=l=>{const g=GK(l);return legendOn&&bsel()&&INTRO[g]?`<div class="ds">${INTRO[g]}</div>`:''};
+const descH=l=>introH(l)+(chartOn&&bsel()?imgsH(l):'');
 const brandOf=l=>(ALL.find(c=>c.line===l)||{}).brand;
 function fillSf(){const sf=document.getElementById('sf'),b=document.getElementById('bf').value,v=sf.value,ls=[...new Set(ALL.filter(c=>!b||c.brand===b).map(c=>c.line))];sf.innerHTML='<option value="">全部色系</option>'+ls.map(x=>`<option>${x}</option>`).join('');sf.value=ls.includes(v)?v:''}
 function groupedH(list){let h='',L='';const sb=new Set();const r=list.slice().sort((a,b)=>ALL_ORDER.indexOf(a.line)-ALL_ORDER.indexOf(b.line)||a.n.localeCompare(b.n));
  r.forEach(c=>{if(c.brand+GK(c.line)!==L){L=c.brand+GK(c.line);let lg='';if(!sb.has(c.brand)){sb.add(c.brand);lg=legendH(c.brand)}h+=lg+`<div class="gh">${c.brand} · ${GK(c.line)}</div>`+descH(c.line)}h+=card(c)});return `<div class="cnt">共 ${r.length} 筆</div>`+h}
-function render(){{const _q=(document.getElementById('q')||q).value.trim();document.querySelector('.brow').style.display=(view==='q'&&!_q)?'flex':'none'}
+function render(){{const _q=(document.getElementById('q')||q).value.trim();document.querySelector('.brow').style.display=(view==='q'&&!_q&&document.getElementById('bf').value)?'flex':'none'}
  if(view==='l'){const r=listItems();if(!r){out.innerHTML='<div class="empty">請先點選上面的條件（愛心、存貨、補貨），可以多選</div>';return}out.innerHTML=`<div class="cnt">共 ${r.length} 筆</div>`+(r.length?r.map(card).join(''):'<div class="empty">目前沒有符合的色號</div>');return}
  if(view==='d'||view==='a'){out.innerHTML='';view==='d'?info():avList();return}
  if(showAll){out.innerHTML=groupedH(ALL.filter(bfOk));return}
  const s=(document.getElementById('q')||q).value.trim().toLowerCase();
  if(!s){const sv=document.getElementById('sf').value;if(sv){const r=ALL.filter(bfOk).sort((a,b)=>a.n.localeCompare(b.n));out.innerHTML=legendH(brandOf(sv))+descH(sv)+`<div class="cnt">共 ${r.length} 筆</div>`+r.map(card).join('');return}if(document.getElementById('bf').value){out.innerHTML=groupedH(ALL.filter(bfOk));return}
- let h='<div class="cnt">請輸入色號或名稱查詢，或選擇廠牌、色系。'+(legendOn||chartOn?'下面是各色系的說明。':'按上方「代碼說明」或「全系列色票圖」可顯示說明。')+'</div>';const seen=new Set(),sb=new Set();ALL.filter(bfOk).forEach(c=>{const g=c.brand+GK(c.line);if(seen.has(g))return;seen.add(g);let lg='';if(!sb.has(c.brand)){sb.add(c.brand);lg=legendH(c.brand)}h+=lg+`<div class="gh">${c.brand} · ${GK(c.line)}</div>`+descH(c.line)});out.innerHTML=h;return}
+ let h='<div class="cnt">請輸入色號或名稱查詢，或選擇廠牌、色系。'+(!bsel()?'':legendOn||chartOn?'下面是各色系的說明。':'按上方「代碼說明」或「全系列色票圖」可顯示說明。')+'</div>';const seen=new Set(),sb=new Set();ALL.filter(bfOk).forEach(c=>{const g=c.brand+GK(c.line);if(seen.has(g))return;seen.add(g);let lg='';if(!sb.has(c.brand)){sb.add(c.brand);lg=legendH(c.brand)}h+=lg+`<div class="gh">${c.brand} · ${GK(c.line)}</div>`+descH(c.line)});out.innerHTML=h;return}
  const m=s.match(/^(?:w{1,2}|wg|g)?(\d+)$/),dg=m&&m[1],ns=x=>(x||'').toLowerCase().replace(/^w*g?/,'');
  const r=ALL.filter(bfOk).filter(c=>dg?[c.n,...(c.alt?c.alt.split(' '):[])].some(x=>ns(x).startsWith(dg)):norm(c.name).includes(norm(s)))
   .sort((a,b)=>((dg&&ns(a.n)===dg)?0:1)-((dg&&ns(b.n)===dg)?0:1)||a.n.localeCompare(b.n));
