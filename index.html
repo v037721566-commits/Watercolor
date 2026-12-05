@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.json">
-<title>水彩色票 v2.34</title>
+<title>水彩色票 v2.35</title>
 <style>
 :root{--bg:#f4f3ef;--card:#fff;--tx:#1c1c1e;--sub:#6e6e73;--bd:#e0ded8}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--card:#1e1e20;--tx:#f2f2f2;--sub:#9a9aa0;--bd:#333}}
@@ -125,14 +125,14 @@ html,body,button,input,select,label,a,#cmp,#pk,#md{touch-action:manipulation;-we
 <button id="addb" class="pri">加入資料庫</button>
 <div class="gh">已新增的色票</div><div id="cl"></div></div>
 <div id="dv"><button id="ex">匯出清單及新增</button><button id="exc">複製備份文字</button><button id="imf">從檔案匯入</button><input id="file" type="file" accept=".json,application/json" hidden><button id="exe">匯出編輯後色票</button><button id="ime">匯入編輯後色票</button><input id="efile" type="file" accept=".json,application/json" hidden><button id="clr" class="red">清除所有標記</button><div class="gh">重複色票管理</div><select id="dsel" class="wide"><option value="name">同廠牌・同名稱</option><option value="num">同廠牌・同色號</option><option value="hex">同廠牌・同色碼</option></select>
-<button id="dfind">找出重複色票</button><button class="dd" style="display:none">完成</button><div id="dg"></div><button class="dd" style="display:none">完成</button><button id="dres">還原已刪除的內建色票</button><button id="dig">清除「略過」紀錄</button><button id="rl">重新載入最新版</button><div class="cnt" id="info"></div><div class="cnt" id="ver">水彩色票 v2.34</div></div>
+<button id="dfind">找出重複色票</button><button class="dd" style="display:none">完成</button><div id="dg"></div><button class="dd" style="display:none">完成</button><button id="dres">還原已刪除的內建色票</button><button id="dig">清除「略過」紀錄</button><button id="rl">重新載入最新版</button><div class="cnt" id="info"></div><div class="cnt" id="ver">水彩色票 v2.35</div></div>
 <div id="out"></div>
 <div id="md"><div class="mb"><div class="gh" id="mt" style="margin-top:0"></div><div id="mp"></div><div id="mi"></div><div id="mf"><div class="h">自訂色票資訊</div><input type="text" id="mfl" placeholder="系列"><input type="text" id="mfb" placeholder="廠牌"><input type="text" id="mfn" placeholder="色號"><input type="text" id="mfm" placeholder="名稱"></div>
 <div class="r"><input type="color" id="ec"><input type="text" id="eh" maxlength="7"></div>
 <button id="eu">上傳照片取色</button><input id="ef" type="file" accept="image/*" hidden><canvas id="ecv"></canvas>
 <label class="st"><input type="checkbox" id="esi">同時把取色處存成色票圖片</label>
 <button id="erm">移除色票圖片</button><button id="esv" class="pri">儲存</button><button id="ers">還原預設顏色</button><button id="ecl">取消</button></div></div>
-<div id="pk"><div class="ph"><button id="pcl">取消</button><div id="pcol"></div><span id="phx">#------</span><span style="font-size:11px;opacity:.6">v2.34</span><button id="pok" class="pri">使用此顏色</button></div>
+<div id="pk"><div class="ph"><button id="pcl">取消</button><div id="pcol"></div><span id="phx">#------</span><span style="font-size:11px;opacity:.6">v2.35</span><button id="pok" class="pri">使用此顏色</button></div>
 <div id="pv"><canvas id="pc"></canvas><div id="pe"><div class="ring"></div><div class="ln2"></div><div class="hd">⌖</div></div></div>
 <div class="pz"><button id="pm">－</button><input type="range" id="pr" min="0.8" max="16" step="0.1" value="1"><button id="pp">＋</button><button id="pt">移動游標</button></div></div>
 <div id="cmp"><div class="tb"><div id="cmsw"></div><div id="cmpk"></div><div id="cmt"></div><div class="col"><button id="cmed">編輯</button><button id="cmx">關閉</button></div></div>
@@ -230,7 +230,7 @@ const LEG={
 'Holbein':{t:'好賓 代碼說明',s:[['耐光性',[['★★★★','永固色'],['★★★','極不易褪色'],['★★','較不易褪色'],['★','易褪色']]],['透明度',[['○','透明'],['⦶','半透明'],['◐','半不透明'],['⬤','不透明']]],['染色性',[['■','染色（容易染進紙裡）'],['◩','半染色'],['□','不染色']]],['顆粒沉澱',[['G','顆粒沉澱']]],['毒性標示',[['Cd','含鎘'],['Co','含鈷'],['Cu','含銅']]]],n:'以數字前綴區分管身容量，相同顏色的後兩碼通常一樣，例如 5ml（W0xx / W1xx）、15ml（W2xx / W3xx）、60ml（WW0xx / WW1xx）。'},
 'UMAE 奧馬':{t:'UMAE 代碼說明',s:[['耐光度',[['★★★','永固色（Permanent）'],['★★','極不易褪色（Moderately Durable）'],['★','易褪色（Fugitive）']]],['透明度',[['□','透明'],['〼','半透明'],['◪','半不透明'],['■','不透明']]],['顏料代號',[['PW','白色'],['PY','黃色'],['PO','橙色'],['PR','紅色'],['PV','紫色'],['PB','藍色'],['PG','綠色'],['PBR','棕色'],['PBK','黑色顏料']]]]}};
 const bsel=()=>document.getElementById('bf').value;
-const togVis=()=>view==='q'&&!!bsel()&&showAll;
+const togVis=()=>view==='q'&&!!bsel();
 const legendH=b=>{const L=LEG[b];if(!legendOn||!L||!togVis())return '';return `<div class="lg"><div class="lgt">${L.t}</div>`+L.s.map(([h,rows])=>`<div class="lgh">${h}</div>`+rows.map(([k,v])=>`<div class="lgr"><span class="lgk">${k}</span><span class="lgv">${v}</span></div>`).join('')).join('')+(L.n?`<div class="lgn">${L.n}</div>`:'')+`</div>`};
 const introH=l=>{const g=GK(l);return legendOn&&togVis()&&INTRO[g]?`<div class="ds">${INTRO[g]}</div>`:''};
 const descH=l=>introH(l)+(chartOn&&togVis()?imgsH(l):'');
