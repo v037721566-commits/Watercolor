@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.json">
-<title>水彩色票 v2.33</title>
+<title>水彩色票 v2.34</title>
 <style>
 :root{--bg:#f4f3ef;--card:#fff;--tx:#1c1c1e;--sub:#6e6e73;--bd:#e0ded8}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--card:#1e1e20;--tx:#f2f2f2;--sub:#9a9aa0;--bd:#333}}
@@ -125,14 +125,14 @@ html,body,button,input,select,label,a,#cmp,#pk,#md{touch-action:manipulation;-we
 <button id="addb" class="pri">加入資料庫</button>
 <div class="gh">已新增的色票</div><div id="cl"></div></div>
 <div id="dv"><button id="ex">匯出清單及新增</button><button id="exc">複製備份文字</button><button id="imf">從檔案匯入</button><input id="file" type="file" accept=".json,application/json" hidden><button id="exe">匯出編輯後色票</button><button id="ime">匯入編輯後色票</button><input id="efile" type="file" accept=".json,application/json" hidden><button id="clr" class="red">清除所有標記</button><div class="gh">重複色票管理</div><select id="dsel" class="wide"><option value="name">同廠牌・同名稱</option><option value="num">同廠牌・同色號</option><option value="hex">同廠牌・同色碼</option></select>
-<button id="dfind">找出重複色票</button><button class="dd" style="display:none">完成</button><div id="dg"></div><button class="dd" style="display:none">完成</button><button id="dres">還原已刪除的內建色票</button><button id="dig">清除「略過」紀錄</button><button id="rl">重新載入最新版</button><div class="cnt" id="info"></div><div class="cnt" id="ver">水彩色票 v2.33</div></div>
+<button id="dfind">找出重複色票</button><button class="dd" style="display:none">完成</button><div id="dg"></div><button class="dd" style="display:none">完成</button><button id="dres">還原已刪除的內建色票</button><button id="dig">清除「略過」紀錄</button><button id="rl">重新載入最新版</button><div class="cnt" id="info"></div><div class="cnt" id="ver">水彩色票 v2.34</div></div>
 <div id="out"></div>
 <div id="md"><div class="mb"><div class="gh" id="mt" style="margin-top:0"></div><div id="mp"></div><div id="mi"></div><div id="mf"><div class="h">自訂色票資訊</div><input type="text" id="mfl" placeholder="系列"><input type="text" id="mfb" placeholder="廠牌"><input type="text" id="mfn" placeholder="色號"><input type="text" id="mfm" placeholder="名稱"></div>
 <div class="r"><input type="color" id="ec"><input type="text" id="eh" maxlength="7"></div>
 <button id="eu">上傳照片取色</button><input id="ef" type="file" accept="image/*" hidden><canvas id="ecv"></canvas>
 <label class="st"><input type="checkbox" id="esi">同時把取色處存成色票圖片</label>
 <button id="erm">移除色票圖片</button><button id="esv" class="pri">儲存</button><button id="ers">還原預設顏色</button><button id="ecl">取消</button></div></div>
-<div id="pk"><div class="ph"><button id="pcl">取消</button><div id="pcol"></div><span id="phx">#------</span><span style="font-size:11px;opacity:.6">v2.33</span><button id="pok" class="pri">使用此顏色</button></div>
+<div id="pk"><div class="ph"><button id="pcl">取消</button><div id="pcol"></div><span id="phx">#------</span><span style="font-size:11px;opacity:.6">v2.34</span><button id="pok" class="pri">使用此顏色</button></div>
 <div id="pv"><canvas id="pc"></canvas><div id="pe"><div class="ring"></div><div class="ln2"></div><div class="hd">⌖</div></div></div>
 <div class="pz"><button id="pm">－</button><input type="range" id="pr" min="0.8" max="16" step="0.1" value="1"><button id="pp">＋</button><button id="pt">移動游標</button></div></div>
 <div id="cmp"><div class="tb"><div id="cmsw"></div><div id="cmpk"></div><div id="cmt"></div><div class="col"><button id="cmed">編輯</button><button id="cmx">關閉</button></div></div>
@@ -218,7 +218,7 @@ function listItems(){const sel=['h','s','r'].filter(k=>LF[k]);if(!sel.length)ret
 const bfOk=c=>{const v=document.getElementById('bf').value,l=document.getElementById('sf').value;return (!v||c.brand===v)&&(!l||c.line===l)};
 const IMGS={'一般色':[['general-1',1602],['general-2',1586],['general-3',1212]],'沉澱分離色':[['granulating',974]],'螢光色':[['luminous',415]],'不透明偏光色':[['chromashine',772]],'透明偏光色':[['chromapearl',772]],'夜幕色':[['nightfall',195]],'珍珠銀色':[['pearlsilver',772]],'珍珠金色':[['pearlgold',772]],
 '專家 S1–S4':[['wn-pro-1',2016,1551],['wn-pro-2',2016,1552]],
-'奧馬透明水彩':[['umae-a1',1654,960],['umae-a2',1624,960],['umae-a3',1633,960],['umae-a4',221,960]],'專家級珠光水彩':[['umae-b',4927,960]],'專家級手工透明水彩':[['umae-c',756,604]],
+'奧馬透明水彩':[['umae-a1',1654,960],['umae-a2',1624,960],['umae-a3',1633,960],['umae-a4',221,960]],'專家級珠光水彩':[['umae-b1',1956,960],['umae-b2',481,960]],'專家級手工透明水彩':[['umae-c',756,604]],
 'Cotman':[['wn-cotman',1040]]};
 function imgErr(el){if(!el.dataset.t){el.dataset.t=1;el.src=el.src.replace('/img/','/');return}const n=el.getAttribute('data-n');const d=document.createElement('div');d.className='cap';d.style.color='#ff3b30';d.textContent='找不到圖片 '+n+'.jpg，請確認已上傳到 img 資料夾';el.replaceWith(d)}
 const GK=l=>/^專家 S[1-4]$/.test(l)?'專家 S1–S4':l;
