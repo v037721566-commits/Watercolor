@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.json">
-<title>水彩色票 v2.37</title>
+<title>水彩色票 v2.38</title>
 <style>
 :root{--bg:#f4f3ef;--card:#fff;--tx:#1c1c1e;--sub:#6e6e73;--bd:#e0ded8}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--card:#1e1e20;--tx:#f2f2f2;--sub:#9a9aa0;--bd:#333}}
@@ -111,6 +111,7 @@ html,body,button,input,select,label,a,#cmp,#pk,#md{touch-action:manipulation;-we
 #inf{display:none;position:fixed;inset:0;background:var(--bg);z-index:12;overflow:auto;-webkit-overflow-scrolling:touch}
 #inf .ih{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 16px 8px;background:var(--bg);border-bottom:1px solid var(--bd);z-index:2;font-size:18px}
 #inf .ih button{font-size:18px;font-weight:600;padding:8px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx)}#inb{padding:12px 16px 24px}
+.dr{display:flex;align-items:center;gap:8px;margin-bottom:10px}.dl{flex:1;font-size:18px;font-weight:600}#dv .dr button{width:88px;margin:0;padding:11px 0;font-size:18px}
 </style></head><body>
 <header id="hd"><div class="tabs"><button id="t1" class="on">查詢</button><button id="t2">清單</button><button id="t3">新增</button><button id="t4">資料</button></div><div class="row"><input id="q" type="search" enterkeyhint="search" placeholder="輸入顏色" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button id="all" type="button">顯示所有色票</button></div></header>
 <div id="lf"><div class="chips" id="chips"><button class="chip" data-f="h">♥</button><button class="chip" data-f="s">存貨</button><button class="chip" data-f="r">補貨</button></div><select id="lbf" class="wide"></select><button id="cp" class="wide">複製</button></div>
@@ -126,15 +127,15 @@ html,body,button,input,select,label,a,#cmp,#pk,#md{touch-action:manipulation;-we
 <button id="up">上傳照片取色</button><input id="pic" type="file" accept="image/*" hidden><canvas id="cv"></canvas>
 <button id="addb" class="pri">加入資料庫</button>
 <div class="gh">已新增的色票</div><div id="cl"></div></div>
-<div id="dv"><button id="ex">匯出清單及新增</button><button id="exe">匯出編輯後色票</button><button id="imf">匯入清單及新增</button><button id="ime">匯入編輯後色票</button><button id="exc">複製備份文字</button><input id="file" type="file" accept=".json,application/json" hidden><input id="efile" type="file" accept=".json,application/json" hidden><button id="clr" class="red">清除所有標記</button><div class="gh">重複色票管理</div><select id="dsel" class="wide"><option value="name">同廠牌・同名稱</option><option value="num">同廠牌・同色號</option><option value="hex">同廠牌・同色碼</option></select>
-<button id="dfind">找出重複色票</button><button class="dd" style="display:none">完成</button><div id="dg"></div><button class="dd" style="display:none">完成</button><button id="dres">還原已刪除的內建色票</button><button id="dig">清除「略過」紀錄</button><button id="rl">重新載入最新版</button><div class="cnt" id="info"></div><div class="cnt" id="ver">水彩色票 v2.37</div></div>
+<div id="dv"><div class="dr"><span class="dl">清單及新增</span><button id="imf">匯入</button><button id="ex">匯出</button></div><div class="dr"><span class="dl">編輯後色票</span><button id="ime">匯入</button><button id="exe">匯出</button></div><input id="file" type="file" accept=".json,application/json" hidden><input id="efile" type="file" accept=".json,application/json" hidden><button id="clr" class="red">清除所有標記</button><div class="gh">重複色票管理</div><select id="dsel" class="wide"><option value="name">同廠牌・同名稱</option><option value="num">同廠牌・同色號</option><option value="hex">同廠牌・同色碼</option></select>
+<button id="dfind">找出重複色票</button><button class="dd" style="display:none">完成</button><div id="dg"></div><button class="dd" style="display:none">完成</button><button id="dres">還原已刪除的內建色票</button><button id="dig">清除「略過」紀錄</button><button id="rl">重新載入最新版</button><div class="cnt" id="info"></div><div class="cnt" id="ver">水彩色票 v2.38</div></div>
 <div id="out"></div>
 <div id="md"><div class="mb"><div class="gh" id="mt" style="margin-top:0"></div><div id="mp"></div><div id="mi"></div><div id="mf"><div class="h">自訂色票資訊</div><input type="text" id="mfl" placeholder="系列"><input type="text" id="mfb" placeholder="廠牌"><input type="text" id="mfn" placeholder="色號"><input type="text" id="mfm" placeholder="名稱"></div>
 <div class="r"><input type="color" id="ec"><input type="text" id="eh" maxlength="7"></div>
 <button id="eu">上傳照片取色</button><input id="ef" type="file" accept="image/*" hidden><canvas id="ecv"></canvas>
 <label class="st"><input type="checkbox" id="esi">同時把取色處存成色票圖片</label>
 <button id="erm">移除色票圖片</button><button id="esv" class="pri">儲存</button><button id="ers">還原預設顏色</button><button id="ecl">取消</button></div></div>
-<div id="pk"><div class="ph"><button id="pcl">取消</button><div id="pcol"></div><span id="phx">#------</span><span style="font-size:11px;opacity:.6">v2.37</span><button id="pok" class="pri">使用此顏色</button></div>
+<div id="pk"><div class="ph"><button id="pcl">取消</button><div id="pcol"></div><span id="phx">#------</span><span style="font-size:11px;opacity:.6">v2.38</span><button id="pok" class="pri">使用此顏色</button></div>
 <div id="pv"><canvas id="pc"></canvas><div id="pe"><div class="ring"></div><div class="ln2"></div><div class="hd">⌖</div></div></div>
 <div class="pz"><button id="pm">－</button><input type="range" id="pr" min="0.8" max="16" step="0.1" value="1"><button id="pp">＋</button><button id="pt">移動游標</button></div></div>
 <div id="cmp"><div class="tb"><div id="cmsw"></div><div id="cmpk"></div><div id="cmt"></div><div class="col"><button id="cmed">編輯</button><button id="cmx">關閉</button></div></div>
@@ -285,7 +286,6 @@ function imp(t){try{const o=JSON.parse(t);if(o.app==='wn-colors-edited'){alert('
 document.getElementById('ex').onclick=async()=>{const t=bkList(),f=new File([t],'wn-colors-list.json',{type:'application/json'});
  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return}
  const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)};
-document.getElementById('exc').onclick=async()=>{const t=bk();try{await navigator.clipboard.writeText(t);alert('已複製備份文字')}catch(e){prompt('請長按全選複製',t)}};
 document.getElementById('imf').onclick=()=>document.getElementById('file').click();
 document.getElementById('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>imp(r.result);r.readAsText(f);e.target.value=''};
 document.getElementById('clr').onclick=()=>{if(confirm('確定清除所有愛心與存貨標記？此動作無法復原。')){S={};save();info()}};
