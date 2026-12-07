@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.json">
-<title>水彩色票 v2.38</title>
+<title>水彩色票 v2.39</title>
 <style>
 :root{--bg:#f4f3ef;--card:#fff;--tx:#1c1c1e;--sub:#6e6e73;--bd:#e0ded8}
 @media (prefers-color-scheme:dark){:root{--bg:#111;--card:#1e1e20;--tx:#f2f2f2;--sub:#9a9aa0;--bd:#333}}
@@ -128,14 +128,14 @@ html,body,button,input,select,label,a,#cmp,#pk,#md{touch-action:manipulation;-we
 <button id="addb" class="pri">加入資料庫</button>
 <div class="gh">已新增的色票</div><div id="cl"></div></div>
 <div id="dv"><div class="dr"><span class="dl">清單及新增</span><button id="imf">匯入</button><button id="ex">匯出</button></div><div class="dr"><span class="dl">編輯後色票</span><button id="ime">匯入</button><button id="exe">匯出</button></div><input id="file" type="file" accept=".json,application/json" hidden><input id="efile" type="file" accept=".json,application/json" hidden><button id="clr" class="red">清除所有標記</button><div class="gh">重複色票管理</div><select id="dsel" class="wide"><option value="name">同廠牌・同名稱</option><option value="num">同廠牌・同色號</option><option value="hex">同廠牌・同色碼</option></select>
-<button id="dfind">找出重複色票</button><button class="dd" style="display:none">完成</button><div id="dg"></div><button class="dd" style="display:none">完成</button><button id="dres">還原已刪除的內建色票</button><button id="dig">清除「略過」紀錄</button><button id="rl">重新載入最新版</button><div class="cnt" id="info"></div><div class="cnt" id="ver">水彩色票 v2.38</div></div>
+<button id="dfind">找出重複色票</button><button class="dd" style="display:none">完成</button><div id="dg"></div><button class="dd" style="display:none">完成</button><button id="dres">還原已刪除的內建色票</button><button id="dig">清除「略過」紀錄</button><button id="rl">重新載入最新版</button><div class="cnt" id="info"></div><div class="cnt" id="ver">水彩色票 v2.39</div></div>
 <div id="out"></div>
 <div id="md"><div class="mb"><div class="gh" id="mt" style="margin-top:0"></div><div id="mp"></div><div id="mi"></div><div id="mf"><div class="h">自訂色票資訊</div><input type="text" id="mfl" placeholder="系列"><input type="text" id="mfb" placeholder="廠牌"><input type="text" id="mfn" placeholder="色號"><input type="text" id="mfm" placeholder="名稱"></div>
 <div class="r"><input type="color" id="ec"><input type="text" id="eh" maxlength="7"></div>
 <button id="eu">上傳照片取色</button><input id="ef" type="file" accept="image/*" hidden><canvas id="ecv"></canvas>
 <label class="st"><input type="checkbox" id="esi">同時把取色處存成色票圖片</label>
 <button id="erm">移除色票圖片</button><button id="esv" class="pri">儲存</button><button id="ers">還原預設顏色</button><button id="ecl">取消</button></div></div>
-<div id="pk"><div class="ph"><button id="pcl">取消</button><div id="pcol"></div><span id="phx">#------</span><span style="font-size:11px;opacity:.6">v2.38</span><button id="pok" class="pri">使用此顏色</button></div>
+<div id="pk"><div class="ph"><button id="pcl">取消</button><div id="pcol"></div><span id="phx">#------</span><span style="font-size:11px;opacity:.6">v2.39</span><button id="pok" class="pri">使用此顏色</button></div>
 <div id="pv"><canvas id="pc"></canvas><div id="pe"><div class="ring"></div><div class="ln2"></div><div class="hd">⌖</div></div></div>
 <div class="pz"><button id="pm">－</button><input type="range" id="pr" min="0.8" max="16" step="0.1" value="1"><button id="pp">＋</button><button id="pt">移動游標</button></div></div>
 <div id="cmp"><div class="tb"><div id="cmsw"></div><div id="cmpk"></div><div id="cmt"></div><div class="col"><button id="cmed">編輯</button><button id="cmx">關閉</button></div></div>
@@ -200,7 +200,7 @@ const D={
 let ALL=[],ALL_ORDER=[],C=[],O={},H={};try{H=JSON.parse(localStorage.getItem('wn_hide')||'{}')}catch(e){}
 const saveH=()=>{try{localStorage.setItem('wn_hide',JSON.stringify(H))}catch(e){}};try{O=JSON.parse(localStorage.getItem('wn_over')||'{}')}catch(e){}
 const saveO=()=>{try{localStorage.setItem('wn_over',JSON.stringify(O))}catch(e){alert('儲存空間不足，圖片未能儲存')}};
-const swS=(h,i)=>i?`background:url(${i}) center/cover`:`background:${h};background-image:linear-gradient(180deg,color-mix(in srgb,${h} 28%,#fff),${h} 78%)`;
+const swS=(h,i)=>i?`background:url(${i}) center/cover`:`background:${h}`;
 try{C=JSON.parse(localStorage.getItem('wn_custom')||'[]')}catch(e){}
 const saveC=()=>{try{localStorage.setItem('wn_custom',JSON.stringify(C))}catch(e){}};
 function build(){const MG={W206:'W006',W207:'W007',W307:'W107',W308:'W108'};for(const m of [S,O,H])Object.keys(m).forEach(k=>{if(k.startsWith('透明水彩 W系列|')){const n=k.split('|')[1];m['一般色|'+(MG[n]||n)]=m[k];delete m[k]}else if(k.startsWith('C系列|')||k.startsWith('Winton 油畫|'))delete m[k]});ALL=[];for(const k in D)for(const [n,name,hex,alt,ser] of D[k])ALL.push({n:String(n),name,hex,alt,ser,line:k,brand:BR[k]});
